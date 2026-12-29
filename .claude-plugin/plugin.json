@@ -1,0 +1,22 @@
+{
+  "name": "trading-skills",
+  "version": "1.0.0",
+  "description": "Learning traders who want a written plan, a risk limit, a fair backtest and a journal they can count. 18 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/trading-skills/",
+  "repository": "https://github.com/asimcreative/trading-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "trading",
+    "trading-journal",
+    "backtesting"
+  ]
+}
