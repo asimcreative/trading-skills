@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Structure Analysis: free agent skill | Trading Skills</title>
+<meta name="description" content="Classifies a market as trending up, trending down or ranging with a written swing-point rule, tracks when that structure breaks, lines up two timeframes, and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/trend-structure-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Trend Structure Analysis: free agent skill | Trading Skills">
+<meta property="og:description" content="Classifies a market as trending up, trending down or ranging with a written swing-point rule, tracks when that structure breaks, lines up two timeframes, and uses a moving average only as a filter....">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/trend-structure-analysis/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Trend Structure Analysis","name":"Trend Structure Analysis","description":"Classifies a market as trending up, trending down or ranging with a written swing-point rule, tracks when that structure breaks, lines up two timeframes, and uses a moving average only as a filter. Use when someone asks \"is this an uptrend\", \"how do I identify a trend\", \"higher highs and higher lows\", \"market structure break\", \"trend or range\", \"which timeframe decides the trend\", or argues with themselves about whether the trend has changed.","url":"https://asimcreative.github.io/trading-skills/skill/trend-structure-analysis/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"trend structure analysis, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/trend-structure-analysis/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Trend Structure Analysis","item":"https://asimcreative.github.io/trading-skills/skill/trend-structure-analysis/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Trend Structure Analysis</nav>
+<h1>Trend Structure Analysis</h1>
+<p>Classifies a market as trending up, trending down or ranging with a written swing-point rule, tracks when that structure breaks, lines up two timeframes, and uses a moving average only as a filter. Use when someone asks &quot;is this an uptrend&quot;, &quot;how do I identify a trend&quot;, &quot;higher highs and higher lows&quot;, &quot;market structure break&quot;, &quot;trend or range&quot;, &quot;which timeframe decides the trend&quot;, or argues with themselves about whether the trend has changed.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/trend-structure-analysis/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>Trend is easy to see on an old chart and hard to name on the right edge of a live one. The fix is a written rule that labels swings the same way every time. This skill helps a learner define swings, classify the market from them, and notice when that label changes, so that &quot;the trend&quot; is something they measure rather than feel. The agent labels and explains. It does not forecast how long a trend lasts.</p>
+<h2 id="define-a-swing-first">Define a swing first</h2>
+<p>Without a definition, two people mark different swing points on the same chart, and the same person marks different ones on different days. Pick one rule and write it in the plan.</p>
+<ul><li><strong>N-bar swing.</strong> A swing high is a bar whose high is higher than the highs of the N bars on each side. Swing lows are the mirror. With N = 2 the swings are small and frequent; larger N gives fewer, bigger swings. A swing is only confirmed N bars after it forms, which is a real delay to note.</li><li><strong>Percent or ATR reversal.</strong> A new swing starts only after price moves against the last one by a set percent or a set multiple of ATR. This ignores small wiggles.</li><li><strong>Close-based.</strong> Use closing prices instead of highs and lows to reduce the effect of single spikes.</li></ul>
+<p>Whatever rule the user picks, the agent applies it exactly and shows the swings it found.</p>
+<h2 id="classify-from-the-swings">Classify from the swings</h2>
+<div class="table"><table><thead><tr><th>Label</th><th>Swing pattern</th></tr></thead><tbody><tr><td>Uptrend</td><td>Each swing high above the last, and each swing low above the last</td></tr><tr><td>Downtrend</td><td>Each swing high below the last, and each swing low below the last</td></tr><tr><td>Range</td><td>Highs and lows roughly level, or mixed with no sequence</td></tr><tr><td>Transition</td><td>One side has changed (for example a lower high in an uptrend) but not the other</td></tr></tbody></table></div>
+<p>The transition label matters. Many losses come from treating a market in transition as if it were still in its old trend, or calling a new trend after one swing.</p>
+<h2 id="structure-breaks">Structure breaks</h2>
+<p>Write down what changes the label. Common definitions:</p>
+<ul><li>In an uptrend, a close below the most recent confirmed swing low ends the uptrend label.</li><li>In a downtrend, a close above the most recent confirmed swing high ends it.</li><li>A range ends when price closes beyond the range edge and the next swing forms outside it.</li></ul>
+<p>A break means the old label no longer fits. It does not mean the opposite trend has started. Usually the next label is range or transition until new swings confirm something.</p>
+<h2 id="two-timeframes-two-jobs">Two timeframes, two jobs</h2>
+<p>Use the higher timeframe for direction and the lower one for timing. For example, daily for the trend label and hourly for entries.</p>
+<ul><li>When both agree, the user's plan may allow trades in that direction.</li><li>When they disagree, the lower timeframe is usually a pullback within the higher trend, or the start of a change. The plan should say which trades, if any, are allowed then.</li><li>Pick a fixed pair of timeframes and do not shop for one that agrees with the trade the user already wants. If they flip through timeframes until one shows what they hoped, point it out.</li></ul>
+<p>A ratio of roughly four to six between the two timeframes (for example daily and 4-hour, or hourly and 15-minute) is a common habit. It is a convention for readability, not a tested rule.</p>
+<h2 id="moving-averages-as-a-filter">Moving averages as a filter</h2>
+<p>A moving average is a lagging summary of past prices. It is useful as a simple, testable filter, not as a trigger.</p>
+<ul><li>Slope: is the average higher or lower than it was K bars ago?</li><li>Position: is price above or below it?</li><li>A filter such as &quot;longs only when the close is above the 50-period simple average and the average is rising over 10 bars&quot; is exact and can be tested. The periods are examples; the user should test their own.</li><li>In a range, price crosses the average back and forth and the filter flips often. That is a sign of a range, not a failure of the average.</li></ul>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Calling the top.</strong> Shorting an uptrend because it &quot;has gone too far&quot; is a bet against the label the user's own rule gives. If they want to do that, it is a separate setup and needs its own rules and tests.</li><li><strong>Drawing trendlines to fit.</strong> A line through two points can be drawn on any chart. If the user uses trendlines, they need a rule for which points the line connects.</li><li><strong>Changing N after the fact.</strong> If the swing rule is changed whenever the label is inconvenient, it is not a rule.</li><li><strong>Ignoring the confirmation delay.</strong> Swing rules confirm late. Backtests must use the swing as it was known at each bar, not as it looks with the full chart visible.</li></ul>
+<h2 id="output-format">Output format</h2>
+<p>When the user asks for a reading, give it in this shape, using their swing rule:</p>
+<pre><code class="language-text">Timeframe: Daily. Swing rule: 3-bar swings on highs and lows.
+Last swings: H 118.4 (15 bars ago), L 111.2 (10), H 120.1 (6), L 114.0 (3, confirmed today).
+Label: Uptrend. Higher high 120.1 &gt; 118.4; higher low 114.0 &gt; 111.2.
+Label changes if: a daily close below 114.0.
+Lower timeframe (1h): Transition, lower high formed since 120.1.</code></pre>
+<p>Finish by noting that the label describes the past swings only. It is an input to the user's plan, not a call on what price does next.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill trend-structure-analysis</code></pre><p>Or copy the <code>skills/trend-structure-analysis</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#define-a-swing-first">Define a swing first</a></li><li><a href="#classify-from-the-swings">Classify from the swings</a></li><li><a href="#structure-breaks">Structure breaks</a></li><li><a href="#two-timeframes-two-jobs">Two timeframes, two jobs</a></li><li><a href="#moving-averages-as-a-filter">Moving averages as a filter</a></li><li><a href="#traps">Traps</a></li><li><a href="#output-format">Output format</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

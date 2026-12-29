@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Limits Setup: free agent skill | Trading Skills</title>
+<meta name="description" content="Sets a trader's written loss limits (risk per trade, total open risk, daily, weekly and peak-to-trough drawdown limits) and the exact action each one forces,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/risk-limits-setup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Risk Limits Setup: free agent skill | Trading Skills">
+<meta property="og:description" content="Sets a trader's written loss limits (risk per trade, total open risk, daily, weekly and peak-to-trough drawdown limits) and the exact action each one forces, using drawdown and losing-streak...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/risk-limits-setup/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Risk Limits Setup","name":"Risk Limits Setup","description":"Sets a trader's written loss limits (risk per trade, total open risk, daily, weekly and peak-to-trough drawdown limits) and the exact action each one forces, using drawdown and losing-streak arithmetic. Use when someone asks \"how much should I risk per trade\", \"what is a good daily loss limit\", \"max drawdown rule\", \"I blew my account\", \"how do prop firm style limits work\", or wants rules that stop a bad day from becoming a bad month.","url":"https://asimcreative.github.io/trading-skills/skill/risk-limits-setup/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"risk limits setup, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/risk-limits-setup/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Risk Limits Setup","item":"https://asimcreative.github.io/trading-skills/skill/risk-limits-setup/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Risk Limits Setup</nav>
+<h1>Risk Limits Setup</h1>
+<p>Sets a trader's written loss limits (risk per trade, total open risk, daily, weekly and peak-to-trough drawdown limits) and the exact action each one forces, using drawdown and losing-streak arithmetic. Use when someone asks &quot;how much should I risk per trade&quot;, &quot;what is a good daily loss limit&quot;, &quot;max drawdown rule&quot;, &quot;I blew my account&quot;, &quot;how do prop firm style limits work&quot;, or wants rules that stop a bad day from becoming a bad month.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/risk-limits-setup/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>Limits exist for the days when judgement is worst. This skill helps a trader choose loss limits in advance, connect each limit to a forced action, and see with plain arithmetic what those limits mean over a losing streak. The agent explains the trade-offs and shows the math; the user picks the numbers.</p>
+<h2 id="ask-about-the-person-not-the-strategy">Ask about the person, not the strategy</h2>
+<ul><li>What amount, if lost in full, would change their life? Trading money should be well below that.</li><li>Is the account demo, a small live account, or money they rely on? Anything they rely on is a reason to stop and suggest a licensed adviser.</li><li>How many trades a day and a week do they usually take?</li><li>What is their worst day so far, and what did they do after it?</li><li>Do they trade for an evaluation or funded account with its own rules? If so, those rules come first; the user should paste them in exactly, since the agent must not assume them.</li></ul>
+<h2 id="the-layers">The layers</h2>
+<p>Each layer catches a failure the one before it misses.</p>
+<div class="table"><table><thead><tr><th>Layer</th><th>What it caps</th><th>Typical form</th></tr></thead><tbody><tr><td>Per trade</td><td>One wrong idea</td><td>Fixed percent of the account per trade</td></tr><tr><td>Open risk</td><td>Several wrong ideas at once</td><td>Sum of all open trades' risk to their stops, in R</td></tr><tr><td>Correlation</td><td>One idea placed several times</td><td>Positions that move together count as one trade</td></tr><tr><td>Daily</td><td>A bad session</td><td>Loss in R or money; also a count of losing trades</td></tr><tr><td>Weekly</td><td>A bad stretch</td><td>Loss in R or money for the week</td></tr><tr><td>Peak drawdown</td><td>A broken method or a broken trader</td><td>Percent below the highest account value</td></tr></tbody></table></div>
+<p>R means the money risked on one trade. If risk per trade is 50, then 1R = 50 and a loss of 150 is -3R. Writing limits in R keeps them steady when the account size changes.</p>
+<h2 id="losing-streak-arithmetic">Losing-streak arithmetic</h2>
+<p>Show the user what a streak costs at different risk levels. With fixed-fractional risk, each loss takes the percent from a smaller balance, so the cost of n losses in a row is <code>1 - (1 - risk)^n</code>.</p>
+<div class="table"><table><thead><tr><th>Risk per trade</th><th>5 losses in a row</th><th>10 losses in a row</th><th>20 losses in a row</th></tr></thead><tbody><tr><td>0.5%</td><td>2.5%</td><td>4.9%</td><td>9.5%</td></tr><tr><td>1%</td><td>4.9%</td><td>9.6%</td><td>18.2%</td></tr><tr><td>2%</td><td>9.6%</td><td>18.3%</td><td>33.2%</td></tr><tr><td>5%</td><td>22.6%</td><td>40.1%</td><td>64.2%</td></tr></tbody></table></div>
+<p>Streaks are normal, not rare. A method that wins 40% of the time loses the other 60%, and over hundreds of trades long runs of losses will appear by chance alone. The chance of a given 10 trades all losing at a 60% loss rate is 0.6^10, about 0.6%, but the chance of such a run somewhere in a long series is much higher. If the user wants a number for their own method, run a simple simulation from their journal results (see backtest-results-review).</p>
+<h2 id="recovery-arithmetic">Recovery arithmetic</h2>
+<p>A loss of L needs a gain of L / (1 - L) to get back to even.</p>
+<div class="table"><table><thead><tr><th>Drawdown</th><th>Gain needed to recover</th></tr></thead><tbody><tr><td>10%</td><td>11.1%</td></tr><tr><td>20%</td><td>25%</td></tr><tr><td>30%</td><td>42.9%</td></tr><tr><td>50%</td><td>100%</td></tr><tr><td>75%</td><td>300%</td></tr></tbody></table></div>
+<p>This is why the peak drawdown limit matters most. Small drawdowns are repaired by normal trading; deep ones often are not.</p>
+<h2 id="pick-numbers-and-write-the-action">Pick numbers and write the action</h2>
+<p>Help the user fill in a table like this. The numbers below are placeholders for the format.</p>
+<pre><code class="language-text">LIMIT                       VALUE         ACTION WHEN HIT
+Risk per trade              0.5% (25)     Size every trade from this
+Max open risk               2R            No new trades until risk falls
+Correlated positions        1 per theme   Second idea in same theme is skipped
+Daily loss                  -2R or 3 losses  Close platform for the day
+Weekly loss                 -5R           No live trades until weekly review
+From account peak           -10%          Halve size; review before resuming
+From account peak           -15%          Stop live trading; demo only until review</code></pre>
+<p>Rules that make the table work:</p>
+<ul><li><strong>Each limit has one action, decided now.</strong> &quot;Think about it&quot; is not an action.</li><li><strong>Limits only tighten during a session.</strong> The user may lower a limit at any time but may raise it only at the scheduled review.</li><li><strong>Check the limit before the trade, not after.</strong> A trade whose full loss would break the daily limit is not allowed, even if the limit has not been hit yet.</li><li><strong>Count fees in.</strong> A day of small losses plus commissions can hit the limit sooner than expected.</li><li><strong>Size down after drawdowns, size up slowly.</strong> Going back to full size should need a written condition, such as a new account peak or a set number of trades on plan.</li></ul>
+<h2 id="formulas-people-ask-about">Formulas people ask about</h2>
+<p>The Kelly formula, <code>f = W - (1 - W) / B</code> where W is the win rate and B is the average win divided by the average loss, gives the fraction of the account that maximises long-run growth when W and B are known exactly. They are never known exactly; they are estimates from a small, noisy sample. Full Kelly also produces very deep drawdowns. If the user asks about it, explain the formula and these limits, and note that many people who use it take only a small fraction of the result. Do not present it as a target.</p>
+<h2 id="check-the-result">Check the result</h2>
+<ul><li>Compute the worst single day the limits allow, including open risk at the moment the daily limit is hit.</li><li>Compute how many full-size losses in a row reach each drawdown limit.</li><li>Ask the user to read each action aloud and say whether they will really do it. A limit they will ignore is worse than a looser one they will keep.</li></ul>
+<h2 id="boundaries">Boundaries</h2>
+<p>The agent does not set the limits on the broker platform, close positions or move money between accounts. If the user wants to use platform tools such as a daily loss lock, explain where to look in general terms and let them set it themselves. Rules for evaluation accounts and margin accounts vary by firm and country; the user should read the current rules from the source.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill risk-limits-setup</code></pre><p>Or copy the <code>skills/risk-limits-setup</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#ask-about-the-person-not-the-strategy">Ask about the person, not the strategy</a></li><li><a href="#the-layers">The layers</a></li><li><a href="#losing-streak-arithmetic">Losing-streak arithmetic</a></li><li><a href="#recovery-arithmetic">Recovery arithmetic</a></li><li><a href="#pick-numbers-and-write-the-action">Pick numbers and write the action</a></li><li><a href="#formulas-people-ask-about">Formulas people ask about</a></li><li><a href="#check-the-result">Check the result</a></li><li><a href="#boundaries">Boundaries</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

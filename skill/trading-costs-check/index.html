@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Costs Check: free agent skill | Trading Skills</title>
+<meta name="description" content="Lists every cost a trade pays (commission, spread, slippage, overnight financing, short borrow, funding rates, currency conversion, platform and data fees)...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/trading-costs-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Trading Costs Check: free agent skill | Trading Skills">
+<meta property="og:description" content="Lists every cost a trade pays (commission, spread, slippage, overnight financing, short borrow, funding rates, currency conversion, platform and data fees) and converts them into R per trade so the...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/trading-costs-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Trading Costs Check","name":"Trading Costs Check","description":"Lists every cost a trade pays (commission, spread, slippage, overnight financing, short borrow, funding rates, currency conversion, platform and data fees) and converts them into R per trade so the trader sees how costs change a strategy's result. Use when someone asks \"how much do fees cost me\", \"is the spread too high for scalping\", \"why is my backtest profitable but my account is not\", \"swap fees\", \"funding rate\", or is comparing brokers by cost.","url":"https://asimcreative.github.io/trading-skills/skill/trading-costs-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"trading costs check, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/trading-costs-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Trading Costs Check","item":"https://asimcreative.github.io/trading-skills/skill/trading-costs-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Trading Costs Check</nav>
+<h1>Trading Costs Check</h1>
+<p>Lists every cost a trade pays (commission, spread, slippage, overnight financing, short borrow, funding rates, currency conversion, platform and data fees) and converts them into R per trade so the trader sees how costs change a strategy's result. Use when someone asks &quot;how much do fees cost me&quot;, &quot;is the spread too high for scalping&quot;, &quot;why is my backtest profitable but my account is not&quot;, &quot;swap fees&quot;, &quot;funding rate&quot;, or is comparing brokers by cost.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/trading-costs-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>Costs are the one part of trading that is certain. Every trade pays them, win or lose. A method that looks fine before costs can lose money after them, especially on short timeframes with small stops. This skill finds every cost the user pays, from their own broker's documents, and expresses it as a fraction of the risk on one trade.</p>
+<h2 id="never-guess-a-fee">Never guess a fee</h2>
+<p>Fees, spreads and financing rates differ by broker, account type, country, instrument and time of day, and they change. The agent must not state a figure from memory. Ask the user to open their broker's or exchange's fee page and contract specifications and paste the relevant lines, or to read the costs from a few recent trade confirmations. Confirmations show what was really paid, including slippage.</p>
+<h2 id="the-cost-list">The cost list</h2>
+<p>Go through each one and mark it as applies, does not apply, or unknown.</p>
+<div class="table"><table><thead><tr><th>Cost</th><th>When it is paid</th><th>Where to find it</th></tr></thead><tbody><tr><td>Commission</td><td>Per order or per side, fixed or per unit</td><td>Fee schedule</td></tr><tr><td>Spread</td><td>Every round trip; the gap between bid and ask</td><td>Platform quotes at the hours the user trades</td></tr><tr><td>Slippage</td><td>Market and stop orders in fast or thin markets</td><td>Compare order price to fill price on past confirmations</td></tr><tr><td>Overnight financing (swap)</td><td>Each night a leveraged position is held</td><td>Broker's financing page or the platform's instrument info</td></tr><tr><td>Short borrow fee</td><td>Holding a short stock position</td><td>Broker's borrow rate display; can change daily</td></tr><tr><td>Funding rate</td><td>Perpetual futures, at set intervals</td><td>Exchange contract page; can be positive or negative</td></tr><tr><td>Currency conversion</td><td>Trading an instrument in another currency</td><td>Account currency settings and fee schedule</td></tr><tr><td>Exchange and regulatory fees</td><td>Some stock and futures trades</td><td>Fee schedule, often listed separately</td></tr><tr><td>Platform and data fees</td><td>Monthly, not per trade</td><td>Account subscription page</td></tr><tr><td>Inactivity fees</td><td>When the account is not used</td><td>Fee schedule</td></tr></tbody></table></div>
+<p>Taxes are a cost too, but tax rules depend on the country and the person. Point the user to a qualified tax professional or their tax authority; do not estimate tax.</p>
+<h2 id="convert-to-r">Convert to R</h2>
+<p>Money amounts do not tell the user whether a cost matters. Cost as a fraction of the risk on the trade does.</p>
+<pre><code class="language-text">cost_per_round_trip = commission (both sides) + spread x size + expected slippage x size
+cost_in_R           = cost_per_round_trip / risk_money</code></pre>
+<p>Worked example, hypothetical numbers. A trader risks 20 per trade on a currency pair with a 10 pip stop, so 1 pip is worth 2 at that size. Spread is 1.2 pips, commission is the equivalent of 0.6 pips for the round trip, and slippage on the stop averages 0.3 pips. Total 2.1 pips = 4.20 = 0.21R per trade.</p>
+<p>Now the same costs with a 40 pip stop: size is a quarter, so 1 pip is worth 0.50, and the cost is 2.1 x 0.50 = 1.05 = about 0.05R per trade.</p>
+<p>Same market, same broker, same costs in pips. The tight-stop trader pays four times as much of their risk on every trade. This is the main reason short-timeframe methods are harder after costs.</p>
+<h2 id="effect-on-expectancy">Effect on expectancy</h2>
+<p>If a method's expectancy before costs is E (in R per trade), the expectancy after costs is roughly E minus the average cost in R.</p>
+<pre><code class="language-text">before costs: 0.25R per trade
+costs:        0.21R per trade
+after costs:  0.04R per trade</code></pre>
+<p>A small edge that survives costs on paper may not survive a slightly worse fill or a widened spread. Ask the user to rerun their backtest or journal stats with costs doubled. If the result turns negative, the method depends on perfect execution.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Spread at the wrong hour.</strong> A spread quoted in the busiest hours can be several times wider at the open, around news or overnight. Measure it at the times the user really trades.</li><li><strong>Zero-commission accounts.</strong> No commission does not mean no cost. The cost may be in the spread or in how orders are routed and filled. Compare fills, not headlines.</li><li><strong>Financing on long holds.</strong> Swing trades held for weeks in leveraged products can pay more in financing than in spread. Add up nights held, from the journal.</li><li><strong>Funding rates flip.</strong> On perpetual futures, the rate can change sign and size quickly. Use a range from the exchange's history, not today's figure alone.</li><li><strong>Backtests at mid price.</strong> Many backtests fill at the bar close or open with no spread. Add the spread and slippage before trusting any result.</li><li><strong>Partial fills and minimum fees.</strong> A minimum commission per order makes small orders expensive. Scaling in and out in many small orders multiplies it.</li></ul>
+<h2 id="output-for-the-user">Output for the user</h2>
+<p>Give a short table of each cost with its source, the total cost in money and in R for a typical trade, the effect on the expectancy they measured, and a note of any cost still unknown. Do not recommend switching to a particular broker. If the user wants to compare brokers, give them the list above as the questions to ask each one, and remind them that regulation and the safety of client money matter as much as price; they should check the broker is authorised by the regulator where they live.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill trading-costs-check</code></pre><p>Or copy the <code>skills/trading-costs-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#never-guess-a-fee">Never guess a fee</a></li><li><a href="#the-cost-list">The cost list</a></li><li><a href="#convert-to-r">Convert to R</a></li><li><a href="#effect-on-expectancy">Effect on expectancy</a></li><li><a href="#traps">Traps</a></li><li><a href="#output-for-the-user">Output for the user</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
