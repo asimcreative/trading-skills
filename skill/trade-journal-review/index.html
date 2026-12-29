@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Journal Review: free agent skill | Trading Skills</title>
+<meta name="description" content="Runs a weekly or monthly review of a trade journal that separates decision quality from outcome, prices each rule break in R, finds the one habit worth...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/trade-journal-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Trade Journal Review: free agent skill | Trading Skills">
+<meta property="og:description" content="Runs a weekly or monthly review of a trade journal that separates decision quality from outcome, prices each rule break in R, finds the one habit worth changing next, and writes a short review note,...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/trade-journal-review/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Trade Journal Review","name":"Trade Journal Review","description":"Runs a weekly or monthly review of a trade journal that separates decision quality from outcome, prices each rule break in R, finds the one habit worth changing next, and writes a short review note, without rewriting the plan after every bad week. Use when someone says \"review my trades\", \"what am I doing wrong\", \"weekly trading review\", \"I keep losing but my strategy is fine\", \"analyse my journal\", or shares a journal export and wants feedback.","url":"https://asimcreative.github.io/trading-skills/skill/trade-journal-review/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"trade journal review, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/trade-journal-review/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Trade Journal Review","item":"https://asimcreative.github.io/trading-skills/skill/trade-journal-review/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Trade Journal Review</nav>
+<h1>Trade Journal Review</h1>
+<p>Runs a weekly or monthly review of a trade journal that separates decision quality from outcome, prices each rule break in R, finds the one habit worth changing next, and writes a short review note, without rewriting the plan after every bad week. Use when someone says &quot;review my trades&quot;, &quot;what am I doing wrong&quot;, &quot;weekly trading review&quot;, &quot;I keep losing but my strategy is fine&quot;, &quot;analyse my journal&quot;, or shares a journal export and wants feedback.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/trade-journal-review/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>A review turns a pile of trades into one or two decisions about what to practise next. The hard part is not the arithmetic. It is keeping the trader from judging good decisions by bad outcomes, and from tearing up the plan after a normal losing week. This skill runs the review in a fixed order and ends with a short written note.</p>
+<h2 id="inputs">Inputs</h2>
+<ul><li>The journal export for the period, plus earlier periods for comparison. If columns differ from trade-journal-setup, map them first.</li><li>The trading plan version that was in force during the period.</li><li>The user's own sense of the week, in two or three sentences, written before the numbers are shown. Comparing feeling to fact is part of the review.</li></ul>
+<p>If the user asks the agent to edit the journal (fix tags, add missing R values), list the proposed changes and wait for a yes before touching the file. Work on a copy when possible.</p>
+<h2 id="step-1-data-hygiene">Step 1: data hygiene</h2>
+<p>Before any conclusion, check:</p>
+<ul><li>Every closed trade has R, setup, followed_plan and mistake_tag filled.</li><li>Tags come from the closed lists.</li><li>Demo and live are separate.</li><li>R uses the original stop.</li></ul>
+<p>Fix or flag gaps. Reviews built on half-filled rows produce confident nonsense.</p>
+<h2 id="step-2-the-decision-and-outcome-grid">Step 2: the decision and outcome grid</h2>
+<p>Sort each trade into one of four boxes, using followed_plan for decision quality and R for outcome.</p>
+<div class="table"><table><thead><tr><th></th><th>Good outcome (R &gt; 0)</th><th>Bad outcome (R &lt;= 0)</th></tr></thead><tbody><tr><td><strong>Followed plan</strong></td><td>Earned. Repeat.</td><td>Normal cost of the method. Accept.</td></tr><tr><td><strong>Broke plan</strong></td><td>Lucky. The most dangerous box, because it teaches the wrong lesson.</td><td>Self-inflicted. Main source of avoidable loss.</td></tr></tbody></table></div>
+<p>Count trades and total R in each box. Point out the lucky box explicitly. A trader who broke a rule and won is likely to break it again.</p>
+<h2 id="step-3-what-rule-breaks-cost">Step 3: what rule breaks cost</h2>
+<p>Run trade-statistics-calculator grouped by followed_plan and by mistake_tag.</p>
+<pre><code class="language-text">Followed plan: 31 trades, expectancy +0.18R, total +5.6R
+Broke plan:     9 trades, expectancy -0.71R, total -6.4R
+By mistake:
+  moved-stop-wider   3 trades   -4.1R
+  chased-entry       4 trades   -1.9R
+  exit-early-fear    2 trades   -0.4R  (also cut 2 winners short: see note)</code></pre>
+<p>The numbers above are hypothetical. The pattern they show is common: the method's trades were positive, and a few rule breaks cancelled them. When this is what the user's data says, say it plainly. If the data shows the reverse (plan trades are negative and the sample is large), that is a question for the plan review, not for this week.</p>
+<p>For <code>exit-early-fear</code>, also compute what the trade would have made under the plan's exit rule, from the screenshots or price data. Cutting winners short does not show up as a loss, but it shrinks the average win.</p>
+<h2 id="step-4-patterns-in-time-and-state">Step 4: patterns in time and state</h2>
+<ul><li>Results by hour of day and day of week. Losses clustered late in the session often mean fatigue or forcing trades.</li><li>Results by trade number within the day. Many traders do worse on the third and later trades.</li><li>Results by emotion_before score. If trades at 4 or 5 do much worse, that score is a stop signal worth adding to the checklist.</li><li>What happened after a loss. Shorter time to the next entry and bigger size after a loss are signs of chasing.</li></ul>
+<p>Treat any pattern from fewer than a few dozen trades as a lead to watch, not a finding.</p>
+<h2 id="step-5-pick-one-change">Step 5: pick one change</h2>
+<p>Choose the single behaviour that cost the most R and is under the trader's control. Write it as a specific practice for the next period:</p>
+<ul><li>Not: &quot;be more disciplined&quot;.</li><li>Yes: &quot;Before moving any stop, write the new price and the plan rule that allows it in the notes column. If no rule allows it, do not move it.&quot;</li></ul>
+<p>Only one change per period, so the next review can tell whether it worked.</p>
+<h2 id="changing-the-plan-itself">Changing the plan itself</h2>
+<p>The weekly review does not change setups, stop rules or risk numbers. Those change only at the plan's scheduled review, after a sample of trades the plan defines, and with a version number. Losing weeks are normal for any method; a few of them are not evidence that the method stopped working. If the user wants to change the plan after one week, remind them of their own rule and record the idea for the scheduled review.</p>
+<h2 id="the-review-note">The review note</h2>
+<p>Write this at the end, in the user's journal folder or in the chat for them to save:</p>
+<pre><code class="language-text">Review: week 12 (plan v3). Trades: 40 (31 on plan, 9 off).
+Feeling before numbers: &quot;bad week, strategy not working&quot;.
+Facts: plan trades +5.6R; off-plan trades -6.4R. Net -0.8R.
+Lucky box: 2 trades, +2.3R, both chased entries.
+Biggest cost: moving stops wider (3 trades, -4.1R).
+One change for next week: write the rule before any stop move.
+Plan changes: none (next plan review after trade 120).</code></pre>
+<h2 id="tone">Tone</h2>
+<p>Be direct about rule breaks, and equally clear that losses within the rules are not mistakes. Do not offer market predictions or new setups to fix a bad week. If the review shows signs of distress, losses larger than the user can afford, or trading with borrowed money, say so and suggest pausing live trading and talking to someone they trust or a licensed adviser.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill trade-journal-review</code></pre><p>Or copy the <code>skills/trade-journal-review</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#inputs">Inputs</a></li><li><a href="#step-1-data-hygiene">Step 1: data hygiene</a></li><li><a href="#step-2-the-decision-and-outcome-grid">Step 2: the decision and outcome grid</a></li><li><a href="#step-3-what-rule-breaks-cost">Step 3: what rule breaks cost</a></li><li><a href="#step-4-patterns-in-time-and-state">Step 4: patterns in time and state</a></li><li><a href="#step-5-pick-one-change">Step 5: pick one change</a></li><li><a href="#changing-the-plan-itself">Changing the plan itself</a></li><li><a href="#the-review-note">The review note</a></li><li><a href="#tone">Tone</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

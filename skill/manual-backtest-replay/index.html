@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Backtest with Bar Replay: free agent skill | Trading Skills</title>
+<meta name="description" content="Runs a hand backtest on a chart in bar replay mode for a discretionary setup, with random start dates, hidden future bars, a log row for every signal...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/manual-backtest-replay/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Manual Backtest with Bar Replay: free agent skill | Trading Skills">
+<meta property="og:description" content="Runs a hand backtest on a chart in bar replay mode for a discretionary setup, with random start dates, hidden future bars, a log row for every signal including skipped ones, screenshots, session...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/manual-backtest-replay/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Manual Backtest with Bar Replay","name":"Manual Backtest with Bar Replay","description":"Runs a hand backtest on a chart in bar replay mode for a discretionary setup, with random start dates, hidden future bars, a log row for every signal including skipped ones, screenshots, session limits and a blind second pass to catch hindsight. Use when someone says \"how do I backtest manually\", \"bar replay\", \"chart replay practice\", \"I can't code but want to test my strategy\", \"forward test on old charts\", or wants to build a sample of trades for one setup.","url":"https://asimcreative.github.io/trading-skills/skill/manual-backtest-replay/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"manual backtest replay, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/manual-backtest-replay/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Manual Backtest with Bar Replay","item":"https://asimcreative.github.io/trading-skills/skill/manual-backtest-replay/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Manual Backtest with Bar Replay</nav>
+<h1>Manual Backtest with Bar Replay</h1>
+<p>Runs a hand backtest on a chart in bar replay mode for a discretionary setup, with random start dates, hidden future bars, a log row for every signal including skipped ones, screenshots, session limits and a blind second pass to catch hindsight. Use when someone says &quot;how do I backtest manually&quot;, &quot;bar replay&quot;, &quot;chart replay practice&quot;, &quot;I can't code but want to test my strategy&quot;, &quot;forward test on old charts&quot;, or wants to build a sample of trades for one setup.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/manual-backtest-replay/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>Many setups use judgement that is hard to code. Testing them by hand, one bar at a time, gives a sample of decisions made without knowing what comes next, which is the closest a learner can get to live trading without risking money. The danger is that the eye cannot unsee the future. This skill sets up the session so the results reflect the rules, not hindsight.</p>
+<h2 id="prepare-before-the-first-bar">Prepare before the first bar</h2>
+<ul><li><strong>Freeze the rules.</strong> Use the setup as written in the trading plan. If the setup is not written precisely, stop and write it first (trading-plan-writer). Changing rules midway splits the sample into two smaller ones.</li><li><strong>One setup, one instrument group, one timeframe per run.</strong> Mixing them makes the results impossible to read.</li><li><strong>Choose periods at random.</strong> Pick start dates from different years and conditions, for example by numbering months and drawing numbers. Avoid starting just before a move the user remembers.</li><li><strong>Check the replay tool.</strong> Confirm it hides future bars, including on indicators and other timeframes. Some tools show higher-timeframe bars that are not complete yet, which leaks the future. Do a test: note a level, step forward, and see if anything earlier changes.</li><li><strong>Decide fills.</strong> The same fill rules as in backtest-design: next bar open after a close-based signal, stop fills at the open on a gap, worse outcome if stop and target are both inside one bar.</li><li><strong>Set the costs.</strong> Use the user's real spread and commission, expressed in R (trading-costs-check).</li></ul>
+<h2 id="the-log">The log</h2>
+<p>Every signal gets a row, including the ones the user sees and decides not to take. Skipped signals are where hindsight hides: if the user &quot;would not have taken&quot; every loser, the sample is fiction.</p>
+<pre><code class="language-text">id, date, time, instrument, timeframe, setup, direction, signal_seen, taken, skip_reason,
+entry, stop, target, exit, exit_reason, r_result, bars_held, confidence_1_to_5,
+screenshot_entry, screenshot_exit, notes</code></pre>
+<ul><li><code>confidence_1_to_5</code> is filled before stepping forward. It allows a later check of whether confidence predicts outcome.</li><li><code>skip_reason</code> must come from the plan's rules (&quot;news filter&quot;, &quot;trend label is range&quot;), not &quot;did not like it&quot;.</li><li>Save a screenshot at entry and at exit, named with the id.</li></ul>
+<p>The columns line up with the trade-journal-setup template, so practice and live trades can be analysed the same way.</p>
+<h2 id="running-a-session">Running a session</h2>
+<ol><li>Load the chart at the start date with bars hidden after it.</li><li>Step forward one bar at a time on the entry timeframe. No fast-forwarding through bars, because fast-forwarding shows outcomes before decisions.</li><li>When the setup appears, fill in the row up to <code>confidence</code> before the next bar.</li><li>Manage the trade only with the rules written for exits.</li><li>After the exit, fill in the rest of the row and move on.</li><li>Stop after a fixed time, such as 45 to 60 minutes. Attention fades, and tired replay sessions drift into guessing.</li></ol>
+<p>Aim for a set number of signals per setup before drawing any conclusion. A sample of 20 trades has a wide margin of error; the trade-statistics-calculator skill shows how wide.</p>
+<h2 id="the-blind-second-pass">The blind second pass</h2>
+<p>To test whether the user can spot the setup without hindsight:</p>
+<ul><li>After a week, have someone else (or a random date picker) choose 20 chart snapshots from the same instrument, some with signals logged and some without.</li><li>The user marks which ones show a valid setup, without stepping forward.</li><li>Compare with the log. Low agreement means the setup definition depends on judgement that is not stable. Tighten the definition before trusting the results.</li></ul>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Remembered markets.</strong> Big, famous moves are easy to recognise. Skip periods the user remembers well, or note them in the log.</li><li><strong>Editing rows.</strong> Never edit an old row after seeing more bars. If a row was wrong, add a note and keep the original.</li><li><strong>Learning while testing.</strong> If the user improves the setup during a run, end the run, write the new version, and start a fresh sample. Do not merge them.</li><li><strong>Ignoring dull trades.</strong> Small wins and scratches are part of the result. Log them all.</li><li><strong>Better execution than live.</strong> In replay, the trader never misses a fill, never hesitates and never steps away. Expect live results to be worse, and judge replay results with that in mind.</li></ul>
+<h2 id="after-the-run">After the run</h2>
+<p>Run the logged R results through trade-statistics-calculator. Then look at the skipped signals separately: compute what they would have returned. If the skipped trades did better than the taken ones, the skip rules are hurting. Share the summary with the user, point out the sample size, and remind them that a replay sample is evidence about how they apply the rules, not a forecast of live results. The agent can help keep the log and do the arithmetic; the user does all the chart decisions.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill manual-backtest-replay</code></pre><p>Or copy the <code>skills/manual-backtest-replay</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#prepare-before-the-first-bar">Prepare before the first bar</a></li><li><a href="#the-log">The log</a></li><li><a href="#running-a-session">Running a session</a></li><li><a href="#the-blind-second-pass">The blind second pass</a></li><li><a href="#traps">Traps</a></li><li><a href="#after-the-run">After the run</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

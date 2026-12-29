@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Statistics Calculator: free agent skill | Trading Skills</title>
+<meta name="description" content="Computes trading statistics from a journal or backtest trade list (R multiples, win rate, average win and loss, expectancy with a margin of error, profit...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/trade-statistics-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Trade Statistics Calculator: free agent skill | Trading Skills">
+<meta property="og:description" content="Computes trading statistics from a journal or backtest trade list (R multiples, win rate, average win and loss, expectancy with a margin of error, profit factor, drawdown in R, losing streaks),...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/trade-statistics-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Trade Statistics Calculator","name":"Trade Statistics Calculator","description":"Computes trading statistics from a journal or backtest trade list (R multiples, win rate, average win and loss, expectancy with a margin of error, profit factor, drawdown in R, losing streaks), overall and per setup, with a small read-only script and the formulas to do it by hand. Use when someone asks \"what is my expectancy\", \"calculate my win rate and R\", \"profit factor from my trades\", \"analyse my trade journal CSV\", or \"is my edge real or luck\".","url":"https://asimcreative.github.io/trading-skills/skill/trade-statistics-calculator/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"trade statistics calculator, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/trade-statistics-calculator/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Trade Statistics Calculator","item":"https://asimcreative.github.io/trading-skills/skill/trade-statistics-calculator/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Trade Statistics Calculator</nav>
+<h1>Trade Statistics Calculator</h1>
+<p>Computes trading statistics from a journal or backtest trade list (R multiples, win rate, average win and loss, expectancy with a margin of error, profit factor, drawdown in R, losing streaks), overall and per setup, with a small read-only script and the formulas to do it by hand. Use when someone asks &quot;what is my expectancy&quot;, &quot;calculate my win rate and R&quot;, &quot;profit factor from my trades&quot;, &quot;analyse my trade journal CSV&quot;, or &quot;is my edge real or luck&quot;.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/trade-statistics-calculator/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>This skill turns a list of closed trades into the handful of numbers that describe them, with an honest margin of error. It works on the CSV from trade-journal-setup, on a backtest trade list, or on numbers typed into the chat. The included script <a href="https://github.com/asimcreative/trading-skills/blob/main/skills/trade-statistics-calculator/stats.mjs">stats.mjs</a> only reads the file; it never edits it.</p>
+<h2 id="what-r-is-and-why-it-comes-first">What R is and why it comes first</h2>
+<p>R is the result of a trade divided by the money planned to be risked on it. A trade that risked 40 and made 100 is +2.5R. A trade stopped out as planned is about -1R, a little more after fees.</p>
+<p>R makes trades of different sizes and markets comparable, and it keeps the statistics valid when the account grows or shrinks. Compute everything in R, then convert to money at the end if the user wants.</p>
+<pre><code class="language-text">risk_money = |entry - stop| x size x point_value      (planned stop, not a moved one)
+result     = (exit - entry) x direction x size x point_value - fees
+R          = result / risk_money                       (direction: +1 long, -1 short)</code></pre>
+<h2 id="run-the-script">Run the script</h2>
+<p>Needs Node.js. Ask the user for the file, or for permission to read the path they give.</p>
+<pre><code class="language-bash">node stats.mjs journal.csv
+node stats.mjs journal.csv --by setup
+node stats.mjs journal.csv --by mistake_tag --account live</code></pre>
+<ul><li>It uses the <code>r_multiple</code> column if filled, otherwise computes R from the price columns.</li><li>Rows with <code>exit_reason</code> set to <code>skipped</code> are left out, as are open trades with no exit. It reports how many rows it could not use.</li><li><code>--by</code> groups by any column, such as setup, followed_plan, mistake_tag or instrument.</li><li><code>--account</code> keeps one account only, so demo and live are never mixed.</li></ul>
+<p>If Node.js is not available, do the same arithmetic in a spreadsheet with the formulas below.</p>
+<h2 id="the-numbers-and-how-to-read-them">The numbers and how to read them</h2>
+<div class="table"><table><thead><tr><th>Number</th><th>Formula</th><th>Reading</th></tr></thead><tbody><tr><td>Win rate</td><td>wins / trades</td><td>Means little alone</td></tr><tr><td>Average win, average loss</td><td>mean R of winners, of losers</td><td>The ratio of the two, with win rate, makes expectancy</td></tr><tr><td>Expectancy</td><td>mean R over all trades</td><td>Average result per unit of risk; the main figure</td></tr><tr><td>Rough range</td><td>expectancy +/- 2 x sd / sqrt(n)</td><td>Where the true value plausibly sits; if it includes 0, an edge is not shown</td></tr><tr><td>Profit factor</td><td>sum of winning R / sum of losing R (as positive)</td><td>Above 1 means more won than lost; unstable with few losses</td></tr><tr><td>Max drawdown</td><td>largest fall in cumulative R from a peak</td><td>One path only; reshuffling (backtest-results-review) gives a range</td></tr><tr><td>Longest losing run</td><td>most losses in a row</td><td>Compare with what the user's risk limits allow</td></tr></tbody></table></div>
+<p>Expectancy can also be written as <code>win_rate x avg_win + (1 - win_rate) x avg_loss</code>, with avg_loss negative. This shows the trade-off: a lower win rate needs larger wins.</p>
+<p>Worked example with hypothetical numbers: 50 trades, 20 wins averaging +1.8R, 30 losses averaging -1.0R. Expectancy = 0.4 x 1.8 + 0.6 x (-1.0) = 0.72 - 0.60 = 0.12R per trade. If the standard deviation of R is 1.4, SE = 1.4 / sqrt(50) = 0.20, and the rough range is -0.28R to +0.52R. Fifty trades cannot tell this apart from zero.</p>
+<h2 id="comparisons-that-help">Comparisons that help</h2>
+<ul><li><strong>By setup.</strong> Which setups carry the results and which drag. Small groups will have wide ranges; say so.</li><li><strong>Followed plan yes versus no.</strong> The difference in expectancy is a measure of what rule breaks cost. This is often the most useful single comparison in a learner's journal.</li><li><strong>By mistake tag.</strong> Total R lost per mistake type ranks which habit to work on first.</li><li><strong>Demo versus live.</strong> If live is much worse with the same rules, execution and emotion are the likely cause.</li><li><strong>First half versus second half.</strong> A rough check for change over time.</li></ul>
+<h2 id="mistakes-in-the-numbers-themselves">Mistakes in the numbers themselves</h2>
+<ul><li><strong>R from a moved stop.</strong> If the stop was moved, R must still use the original planned risk. Otherwise trades that were managed badly look small.</li><li><strong>Fees left out.</strong> Small per trade, large over hundreds.</li><li><strong>Mixed accounts or currencies.</strong> Separate them, or convert before combining.</li><li><strong>Duplicates from imports.</strong> Check for repeated ids or identical rows.</li><li><strong>Partial exits.</strong> A trade closed in parts needs one row with a size-weighted exit price, or one row per part with the risk split between them. Pick one way and keep it.</li><li><strong>Win rate quoted with no sample size.</strong> Always report n with every figure.</li></ul>
+<h2 id="reporting-back">Reporting back</h2>
+<p>Give the overall table, then the most useful comparison, then a plain sentence on uncertainty. For example: &quot;Expectancy is 0.12R over 50 trades, but the range includes zero, so the journal does not yet show an edge. Rule-following trades averaged 0.31R; rule breaks averaged -0.62R.&quot; Do not extrapolate into future profits or monthly income. The numbers describe past trades only.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill trade-statistics-calculator</code></pre><p>Or copy the <code>skills/trade-statistics-calculator</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-r-is-and-why-it-comes-first">What R is and why it comes first</a></li><li><a href="#run-the-script">Run the script</a></li><li><a href="#the-numbers-and-how-to-read-them">The numbers and how to read them</a></li><li><a href="#comparisons-that-help">Comparisons that help</a></li><li><a href="#mistakes-in-the-numbers-themselves">Mistakes in the numbers themselves</a></li><li><a href="#reporting-back">Reporting back</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

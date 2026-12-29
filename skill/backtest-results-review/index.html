@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest Results Review: free agent skill | Trading Skills</title>
+<meta name="description" content="Reviews backtest or forward-test results the way a sceptic would: sample size and margin of error, expectancy after costs, dependence on a few big trades,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/backtest-results-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Backtest Results Review: free agent skill | Trading Skills">
+<meta property="og:description" content="Reviews backtest or forward-test results the way a sceptic would: sample size and margin of error, expectancy after costs, dependence on a few big trades, parameter sensitivity, results by market...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/backtest-results-review/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Backtest Results Review","name":"Backtest Results Review","description":"Reviews backtest or forward-test results the way a sceptic would: sample size and margin of error, expectancy after costs, dependence on a few big trades, parameter sensitivity, results by market condition, out-of-sample decay, reshuffled drawdowns and the number of variants tried. Use when someone says \"my backtest looks great\", \"is this strategy good\", \"how many trades do I need\", \"profit factor\", \"max drawdown\", \"Monte Carlo\", \"overfitting\", or shares a backtest report and asks if they can trust it.","url":"https://asimcreative.github.io/trading-skills/skill/backtest-results-review/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"backtest results review, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/backtest-results-review/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Backtest Results Review","item":"https://asimcreative.github.io/trading-skills/skill/backtest-results-review/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Backtest Results Review</nav>
+<h1>Backtest Results Review</h1>
+<p>Reviews backtest or forward-test results the way a sceptic would: sample size and margin of error, expectancy after costs, dependence on a few big trades, parameter sensitivity, results by market condition, out-of-sample decay, reshuffled drawdowns and the number of variants tried. Use when someone says &quot;my backtest looks great&quot;, &quot;is this strategy good&quot;, &quot;how many trades do I need&quot;, &quot;profit factor&quot;, &quot;max drawdown&quot;, &quot;Monte Carlo&quot;, &quot;overfitting&quot;, or shares a backtest report and asks if they can trust it.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/backtest-results-review/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>A good-looking backtest is easy to make and easy to believe. This skill reviews results for the ways they mislead, then gives a plain verdict on how much the evidence supports the rules. It does not say whether to trade the strategy with real money; it says how strong the evidence is and what is still unknown.</p>
+<h2 id="ask-for-the-right-inputs">Ask for the right inputs</h2>
+<p>A summary page is not enough. Ask for:</p>
+<ul><li>The list of trades with dates and results in R (or money plus the risk per trade, to convert).</li><li>The rules, the data used, the cost and fill assumptions (see backtest-design).</li><li>The in-sample and out-of-sample dates, and which results come from which.</li><li>How many variants, parameter sets and markets were tried before this one. If the user does not know, the answer is &quot;many&quot;, and the review should say so.</li></ul>
+<h2 id="headline-numbers-and-what-they-hide">Headline numbers and what they hide</h2>
+<div class="table"><table><thead><tr><th>Metric</th><th>What it says</th><th>What it hides</th></tr></thead><tbody><tr><td>Net profit</td><td>Total result</td><td>Depends on size and period; says nothing about risk</td></tr><tr><td>Win rate</td><td>Share of trades that won</td><td>Nothing about size of wins and losses</td></tr><tr><td>Average win / average loss</td><td>Typical sizes</td><td>One huge trade can drive the average</td></tr><tr><td>Expectancy (mean R)</td><td>Average result per unit of risk</td><td>Its uncertainty, which depends on the spread of results and the count</td></tr><tr><td>Profit factor</td><td>Gross wins divided by gross losses</td><td>Same weakness as expectancy; unstable with few losses</td></tr><tr><td>Max drawdown</td><td>Worst fall from a peak in this one history</td><td>The order of trades was one of many possible orders</td></tr><tr><td>Trade count</td><td>Sample size</td><td>Whether the trades are independent or clustered</td></tr></tbody></table></div>
+<p>A 90% win rate with small wins and rare large losses can have negative expectancy. A 30% win rate with large wins can be positive. Always look at expectancy and the distribution, not win rate alone.</p>
+<h2 id="is-the-sample-big-enough">Is the sample big enough?</h2>
+<p>The margin of error on expectancy shrinks with the square root of the trade count.</p>
+<pre><code class="language-text">mean_R   = average R per trade
+sd_R     = standard deviation of R
+SE       = sd_R / sqrt(n)
+rough range for the true mean: mean_R - 2*SE  to  mean_R + 2*SE</code></pre>
+<p>Hypothetical example: 60 trades, mean 0.20R, standard deviation 1.3R. SE = 1.3 / 7.75 = 0.17. The rough range is about -0.14R to +0.54R. The data cannot rule out a method with no edge at all. With the same mean and spread, the range would only clear zero at about 170 trades (2 x 1.3 / sqrt(n) &lt; 0.20 means sqrt(n) &gt; 13).</p>
+<p>This range assumes trades are independent and the market behaves the same throughout. Neither is fully true, so treat the real uncertainty as wider.</p>
+<h2 id="stress-tests-to-run">Stress tests to run</h2>
+<p>Run these on the trade list. Each one asks whether the result depends on something fragile.</p>
+<ol><li><strong>Remove the best trades.</strong> Drop the top 5% of trades by R and recompute expectancy. If it falls to zero or below, the result rests on a few outliers that may not repeat.</li><li><strong>Double the costs.</strong> Subtract a second helping of the cost in R from every trade. A thin edge often disappears.</li><li><strong>Split by period.</strong> Compute expectancy per year or per half. One great year and several flat ones is a different story from steady results.</li><li><strong>Split by condition.</strong> Trending versus ranging periods, high versus low volatility, long versus short. Know where the results come from.</li><li><strong>Neighbouring parameters.</strong> If a 20-period setting works and 18 and 22 do not, the result is likely noise fitted to the data. Results that hold across a range of nearby settings are more believable.</li><li><strong>Out-of-sample comparison.</strong> Compare expectancy in and out of sample. Some decay is normal. A collapse means the in-sample fit was mostly noise.</li><li><strong>Reshuffle the order.</strong> Shuffle the trade list many times and record the max drawdown each time. This gives a range of drawdowns the same trades could have produced in a different order. Use the bad end of the range, not the one history, when setting limits.</li></ol>
+<p>A small reshuffle sketch, assuming <code>rs</code> is an array of R results:</p>
+<pre><code class="language-js">export function shuffledDrawdowns(rs, runs = 2000) {
+  const out = [];
+  for (let k = 0; k &lt; runs; k++) {
+    const a = [...rs];
+    for (let i = a.length - 1; i &gt; 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    let equity = 0, peak = 0, worst = 0;
+    for (const r of a) { equity += r; peak = Math.max(peak, equity); worst = Math.min(worst, equity - peak); }
+    out.push(-worst);
+  }
+  return out.sort((x, y) =&gt; x - y); // drawdowns in R, smallest to largest
+}</code></pre>
+<p>Read off, for example, the value 95% of the way up the sorted list as a plausible bad-case drawdown in R. Reshuffling assumes each trade is independent of the ones before it. If losses cluster in real markets, real drawdowns can be worse.</p>
+<h2 id="red-flags">Red flags</h2>
+<ul><li>An equity curve that is almost a straight line, especially with intraday data and no costs.</li><li>Very high win rate with a small average win and a large worst loss.</li><li>Many rules, each added to fix one bad period.</li><li>Results that change a lot when the start date moves by a few months.</li><li>Out-of-sample period much shorter than the in-sample period, or &quot;out-of-sample&quot; that was looked at during development.</li><li>No record of how many variants were tried.</li></ul>
+<h2 id="write-the-verdict">Write the verdict</h2>
+<p>Use this shape and keep it plain:</p>
+<pre><code class="language-text">Sample: 214 trades, 2016 to 2024 (in-sample 2016 to 2021, out-of-sample 2022 to 2024).
+Expectancy after costs: 0.14R (rough range 0.01R to 0.27R). Out-of-sample: 0.06R on 61 trades.
+Fragile points: removing the top 5% of trades gives 0.02R; doubling costs gives 0.05R.
+Reshuffled drawdown: median 9R, 95th percentile 16R. Historical: 11R.
+Variants tried: about 40.
+Verdict: weak evidence of a small edge that depends on a few large winners. Not ready to rely on.
+Next step: forward test on demo with the same rules for at least the sample size above.</code></pre>
+<p>The numbers in this example are made up to show the format. Never describe any result as proof that a method will work. A backtest shows what the rules did on one past path, under the assumptions used. The user decides what to do with it; if they are weighing real money, suggest they also talk to a licensed adviser.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill backtest-results-review</code></pre><p>Or copy the <code>skills/backtest-results-review</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#ask-for-the-right-inputs">Ask for the right inputs</a></li><li><a href="#headline-numbers-and-what-they-hide">Headline numbers and what they hide</a></li><li><a href="#is-the-sample-big-enough">Is the sample big enough?</a></li><li><a href="#stress-tests-to-run">Stress tests to run</a></li><li><a href="#red-flags">Red flags</a></li><li><a href="#write-the-verdict">Write the verdict</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

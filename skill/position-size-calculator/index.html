@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Size Calculator: free agent skill | Trading Skills</title>
+<meta name="description" content="Works out how many shares, lots, contracts or coins to trade so that a loss at the stop equals a fixed part of the account, with fees, rounding, currency...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/position-size-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Trading Skills">
+<meta property="og:title" content="Position Size Calculator: free agent skill | Trading Skills">
+<meta property="og:description" content="Works out how many shares, lots, contracts or coins to trade so that a loss at the stop equals a fixed part of the account, with fees, rounding, currency conversion, gap risk and margin checked. Use...">
+<meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/position-size-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Position Size Calculator","name":"Position Size Calculator","description":"Works out how many shares, lots, contracts or coins to trade so that a loss at the stop equals a fixed part of the account, with fees, rounding, currency conversion, gap risk and margin checked. Use when someone asks \"how many shares should I buy\", \"what lot size for 1% risk\", \"position size calculator\", \"how much to risk per trade\", or gives an entry and stop and wants a size.","url":"https://asimcreative.github.io/trading-skills/skill/position-size-calculator/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"position size calculator, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/position-size-calculator/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Position Size Calculator","item":"https://asimcreative.github.io/trading-skills/skill/position-size-calculator/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Position Size Calculator</nav>
+<h1>Position Size Calculator</h1>
+<p>Works out how many shares, lots, contracts or coins to trade so that a loss at the stop equals a fixed part of the account, with fees, rounding, currency conversion, gap risk and margin checked. Use when someone asks &quot;how many shares should I buy&quot;, &quot;what lot size for 1% risk&quot;, &quot;position size calculator&quot;, &quot;how much to risk per trade&quot;, or gives an entry and stop and wants a size.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/position-size-calculator/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<p class="note" style="margin-top:24px"><strong>Note:</strong> These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.</p>
+<div class="layout">
+<article class="skill">
+<p>Position size is the one number in trading the trader fully controls. This skill sizes a trade from the stop, not from a feeling about how good the trade looks. The method is fixed-fractional sizing: decide the money you accept losing if the stop is hit, then divide by the loss per unit. The agent calculates and explains. It never sends the order.</p>
+<h2 id="inputs-to-collect">Inputs to collect</h2>
+<p>Ask for every one of these. A missing input is the usual cause of a size that is ten or a hundred times wrong.</p>
+<ul><li>Account balance (or equity) and its currency.</li><li>Risk per trade, as a percent or a money amount. If the user has no rule, explain the idea and let them choose; do not pick for them.</li><li>Instrument and what one unit is: one share, one coin, one contract, one lot.</li><li>For futures and CFDs: the value of a one-point move for one contract, from the exchange or broker contract specification.</li><li>For currency pairs: which currency the pair is quoted in, and the lot size steps the broker allows.</li><li>Entry price and stop price.</li><li>Costs: commission per side, typical spread, and any per-unit fee. Ask the user to read these from their broker's fee page.</li><li>Smallest order step the broker or exchange accepts (whole shares, 0.01 lots, 0.001 coins).</li></ul>
+<h2 id="the-formula">The formula</h2>
+<pre><code class="language-text">risk_money      = balance x risk_percent
+loss_per_unit   = |entry - stop| x point_value + costs_per_unit
+size            = risk_money / loss_per_unit
+size            = round DOWN to the allowed step
+check           = size x loss_per_unit   (must be &lt;= risk_money)</code></pre>
+<p>Always round down. Rounding up breaks the rule the user set. If the size rounds down to zero, the trade cannot be taken at this risk level with this stop. Say that clearly; do not suggest tightening the stop to make the size fit, because the stop was meant to mark where the idea is wrong.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>All numbers are hypothetical and only show the method.</p>
+<p><strong>Shares.</strong> Balance 10,000. Risk 1% = 100. Entry 50.00, stop 48.50, so 1.50 per share. Say costs are about 2.00 for the round trip. Budget for price loss = 100 - 2 = 98. Size = 98 / 1.50 = 65.3, so 65 shares. Check: 65 x 1.50 + 2 = 99.50. Position value = 65 x 50 = 3,250, about a third of the account. Note that for the user, because a gap can skip the stop.</p>
+<p><strong>Currency pair quoted in the account currency.</strong> Account in USD, balance 5,000, risk 0.5% = 25. Long EUR/USD at 1.0850, stop 1.0820. Distance 0.0030 (30 pips) per unit of euro. Size = 25 / 0.0030 = 8,333 units. If the broker trades in steps of 0.01 lot and one lot is 100,000 units, that is 0.083 lots, rounded down to 0.08 lots (8,000 units). Check: 8,000 x 0.0030 = 24. Mind the spread: a long fills at the ask but its stop triggers on the bid. If 1.0850 was read off a bid chart, the real fill is 1.0850 plus the spread, so add the spread to the 30 pips before sizing.</p>
+<p><strong>Currency pair not quoted in the account currency.</strong> Account in USD, risk 25. USD/JPY at 150.00, stop 149.40, distance 0.60 yen per unit. Convert the budget: 25 USD x 150 = 3,750 yen. Size = 3,750 / 0.60 = 6,250, rounded to 6,000 units (0.06 lots). Check: 6,000 x 0.60 = 3,600 yen, about 24 USD. For a cross pair such as EUR/GBP in a USD account, convert the quote currency (GBP) to USD with the current GBP/USD rate.</p>
+<p><strong>Futures contract.</strong> Say the contract specification gives a point value of 50 per contract. Stop distance 8 points = 400 per contract plus costs. With a risk budget of 300, the size is 0. The answer is &quot;this trade does not fit your risk rule&quot;. A smaller contract version, if the exchange lists one, may fit; the user should check its specification.</p>
+<p><strong>Coins with percentage fees.</strong> Balance 2,000 USDT, risk 1% = 20. Entry 2,000, stop 1,940. Say the fee is 0.1% per side. Fee per coin is about 2.00 at entry plus 1.94 at exit. Loss per coin = 60 + 3.94 = 63.94. Size = 20 / 63.94 = 0.3128, rounded down to the exchange step, for example 0.312. Check: 0.312 x 63.94 = 19.95.</p>
+<h2 id="things-that-make-a-correct-size-wrong">Things that make a correct size wrong</h2>
+<ul><li><strong>Gaps.</strong> A stop is an instruction, not a guaranteed price. Over a weekend, an earnings release or a market halt, price can open far beyond it. For positions held through such events, also compute the loss if price opens at a plausible gap level the user chooses, and ask if that loss is acceptable.</li><li><strong>Slippage on fast markets.</strong> Stop-market orders fill at the next available price. On thin instruments, add an allowance to the stop distance before sizing.</li><li><strong>Wrong balance.</strong> Use the balance after open losses, or the user's plan rule. If several trades are open, also check total open risk against their limit.</li><li><strong>Stale conversion rate.</strong> For non-account-currency instruments, recompute when the rate has moved.</li><li><strong>Lot size confusion.</strong> Brokers name lot sizes differently. Confirm units per lot from the broker, not from memory.</li><li><strong>Scaling in.</strong> If the user adds to a position, the total risk of all parts to the current stop must stay within the budget.</li></ul>
+<h2 id="margin-is-not-risk">Margin is not risk</h2>
+<p>Margin is the deposit the broker holds to keep a leveraged position open. Risk is what the user loses if the stop is hit. A trade can use little margin and still risk a lot, or the reverse.</p>
+<ul><li>Compute the exposure multiple: position value divided by account equity. A value of 3 means a 10% move against the position is a 30% loss of equity if no stop works.</li><li>For margin accounts and derivatives, find the broker's margin call and forced close rules. The forced close price must sit well beyond the stop. If it does not, the broker may close the trade before the stop.</li><li>Rules on maximum exposure for retail clients differ by country and product. Tell the user to check their regulator and broker, and do not quote limits from memory.</li></ul>
+<h2 id="present-the-answer">Present the answer</h2>
+<p>Give the size, the money lost at the stop including costs, the position value, the exposure multiple and any warning, in that order. Show the arithmetic so the user can check it. End by reminding them that the order is theirs to place and to recheck the numbers in the order ticket, since the platform may show the size in different units.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill position-size-calculator</code></pre><p>Or copy the <code>skills/position-size-calculator</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#inputs-to-collect">Inputs to collect</a></li><li><a href="#the-formula">The formula</a></li><li><a href="#worked-examples">Worked examples</a></li><li><a href="#things-that-make-a-correct-size-wrong">Things that make a correct size wrong</a></li><li><a href="#margin-is-not-risk">Margin is not risk</a></li><li><a href="#present-the-answer">Present the answer</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-design/">Backtest Design</a></li><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
