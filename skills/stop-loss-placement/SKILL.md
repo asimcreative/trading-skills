@@ -1,10 +1,10 @@
 ---
 name: stop-loss-placement
-description: Places a stop loss at the price that proves the trade idea wrong, using chart structure plus a volatility buffer, then picks the order type (stop-market, stop-limit, trailing) and checks gaps, spread and the reward left. Use when someone asks "where should I put my stop loss", "my stop keeps getting hit", "ATR stop", "stop limit vs stop market", "should I move my stop", or "mental stop or real stop".
+description: "Places a stop loss at the price that proves the trade idea wrong, using chart structure plus an ATR and spread buffer, then picks the order type (stop-market, stop-limit, trailing stop) and checks gaps and the reward left. Use when someone asks \"where should I put my stop loss\", \"why does my stop loss keep getting hit\", \"ATR stop loss\", \"stop limit vs stop market\", \"when to move my stop to breakeven\", or \"mental stop or hard stop\"."
 license: MIT
 ---
 
-# Stop Loss Placement
+# Where to Place a Stop Loss
 
 A stop loss answers one question: at what price is this trade idea wrong? Everything else, including size, follows from that price. This skill finds the invalidation point, adds room for normal noise, chooses an order type that fits the market, and checks what the stop costs in reward. The agent explains and checks; the user places and manages their own orders.
 
@@ -34,7 +34,7 @@ Ask the user which of these their setup uses. If they cannot say, the setup is n
 
 Price often pokes just past obvious swing points and levels before turning. A stop placed exactly on the swing low is where many other stops sit too.
 
-- **Volatility buffer.** Average True Range (ATR) measures the typical bar range. Wilder's original setting is 14 bars, and it is the common default. A buffer of a fraction of one ATR beyond the structure point gives room that grows and shrinks with the market. The fraction is something the user tests, not a known best value.
+- **Volatility buffer.** Average True Range (ATR) measures the typical bar range, gaps included. 14 bars is the default on most platforms, and platforms smooth it in different ways, so read the value from the user's own chart. A buffer of a fraction of one ATR beyond the structure point gives room that grows and shrinks with the market. The fraction is something the user tests, not a known best value.
 - **Spread.** On quote-driven products such as currency pairs and most CFDs, a short's stop usually triggers on the ask price, and many charts plot the bid only, so a short stop can fire while the chart shows price below it. Add the typical spread to short stops, and remember spreads widen around news and at session changes. On exchanges, what triggers a stop (last trade, bid or ask) depends on the venue and broker; check their order rules.
 - **Round numbers.** Avoid placing a stop exactly on a whole number such as 100.00. Put it a little beyond.
 - **Wider buffer means smaller size.** The money at risk stays the same. Show the user this, because many think a wider stop means more risk.

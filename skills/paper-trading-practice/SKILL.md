@@ -1,10 +1,10 @@
 ---
 name: paper-trading-practice
-description: "Sets up demo or paper trading as deliberate practice: a demo balance that matches the planned real account, realistic costs and fills, a staged programme with goals about rule-following rather than profit, drills, and written conditions the trader sets before moving to a small live account. Use when someone says \"should I paper trade first\", \"how long to demo trade\", \"demo account practice plan\", \"when can I go live\", or \"my demo results are good but live is bad\"."
+description: "Sets up paper trading or a demo account as deliberate practice: a demo balance that matches the real account, real costs and fills, stages with rule-following goals instead of profit targets, drills, and written conditions the trader sets before going live small. Use when someone asks \"should I paper trade first\", \"how long should I demo trade\", \"paper trading plan\", \"when am I ready to trade live\", or \"why is my demo good but live bad\"."
 license: MIT
 ---
 
-# Paper Trading Practice
+# Paper Trading Practice Plan Before Going Live
 
 A demo account removes money from the picture, which makes it a good place to learn mechanics and rules and a poor place to learn how fear and greed feel. This skill makes demo time count: it sets the demo up to resemble the real account, gives each stage a goal the trader can control, and helps the trader write down in advance what would justify a small live step. The decision to trade real money stays with the user.
 

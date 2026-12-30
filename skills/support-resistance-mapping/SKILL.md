@@ -1,10 +1,10 @@
 ---
 name: support-resistance-mapping
-description: Marks support and resistance as zones rather than thin lines, starting on the higher timeframe, using swing points, prior session highs and lows, gaps and round numbers, keeps the map short, and records it before the session so hindsight cannot redraw it. Use when someone asks "how to draw support and resistance", "is this a key level", "my chart has too many lines", "support turned resistance", or wants a level map for the week.
+description: "Marks support and resistance as zones rather than thin lines, from the higher timeframe down, using swing points, prior day and week highs and lows, gaps and round numbers, keeps the map short and saves it before the session so hindsight cannot redraw it. Use when someone asks \"how to draw support and resistance\", \"how to find key levels\", \"is this a key level\", \"too many lines on my chart\", \"support turned resistance\", or wants a level map for the week."
 license: MIT
 ---
 
-# Support and Resistance Mapping
+# How to Draw Support and Resistance Zones
 
 Support and resistance are price areas where the market has reacted before, so traders watch them and orders gather near them. They are areas, not exact prices, and they fail often. This skill helps a learner build a short, honest map of the levels that matter for their timeframe, written down before the price arrives. The agent helps mark and explain levels; it does not predict whether a level will hold.
 
@@ -19,7 +19,7 @@ Support and resistance are price areas where the market has reacted before, so t
 In rough order of how much attention they tend to get:
 
 - **Clear swing highs and lows** where price turned sharply and left the area fast.
-- **Areas tested several times** with reactions each time. Count reactions, but note that each test also uses up orders resting there.
+- **Areas tested several times** with reactions each time. Count reactions, but do not treat more tests as always stronger: a common view is that each test absorbs some of the orders resting there, so a zone hit many times can give way.
 - **Prior period extremes.** Previous day, week and month high and low, and for stocks the previous close.
 - **Breakout origins.** The base a strong move left from.
 - **Unfilled gaps.** The edges of a gap that later price has not returned to.

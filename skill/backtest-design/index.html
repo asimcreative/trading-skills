@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backtest Design: free agent skill | Trading Skills</title>
-<meta name="description" content="Designs a fair backtest before any results are seen: an exact rule set, clean and adjusted data, realistic fills and costs, an in-sample and out-of-sample...">
+<title>How to Backtest a Trading Strategy Without Bias: free agent skill | Trading Skills</title>
+<meta name="description" content="Designs a fair backtest before any results are seen: exact rules, clean adjusted data, next-bar fills, realistic costs, an out-of-sample split fixed in...">
 <meta name="author" content="Muhammad Asim Saleem">
 <link rel="canonical" href="https://asimcreative.github.io/trading-skills/skill/backtest-design/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Trading Skills">
-<meta property="og:title" content="Backtest Design: free agent skill | Trading Skills">
-<meta property="og:description" content="Designs a fair backtest before any results are seen: an exact rule set, clean and adjusted data, realistic fills and costs, an in-sample and out-of-sample split fixed in advance, and guards against...">
+<meta property="og:title" content="How to Backtest a Trading Strategy Without Bias: free agent skill | Trading Skills">
+<meta property="og:description" content="Designs a fair backtest before any results are seen: exact rules, clean adjusted data, next-bar fills, realistic costs, an out-of-sample split fixed in advance, and guards against look-ahead bias,...">
 <meta property="og:url" content="https://asimcreative.github.io/trading-skills/skill/backtest-design/">
 <meta property="og:image" content="https://asimcreative.github.io/trading-skills/social.png">
 <meta property="og:image:width" content="1200">
@@ -21,13 +21,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a5a'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/trading-skills/sitemap.xml">
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Backtest Design","name":"Backtest Design","description":"Designs a fair backtest before any results are seen: an exact rule set, clean and adjusted data, realistic fills and costs, an in-sample and out-of-sample split fixed in advance, and guards against look-ahead, survivorship and overfitting, with a small bar-loop example. Use when someone asks \"how do I backtest my strategy\", \"is my backtest realistic\", \"backtest in Python or JavaScript\", \"walk-forward test\", \"look-ahead bias\", or wants to test a trading idea on past data.","url":"https://asimcreative.github.io/trading-skills/skill/backtest-design/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"backtest design, trading, trading-journal, backtesting, position-sizing, risk-management","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/backtest-design/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"Backtest Design","item":"https://asimcreative.github.io/trading-skills/skill/backtest-design/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Backtest a Trading Strategy Without Bias","name":"How to Backtest a Trading Strategy Without Bias","description":"Designs a fair backtest before any results are seen: exact rules, clean adjusted data, next-bar fills, realistic costs, an out-of-sample split fixed in advance, and guards against look-ahead bias, survivorship bias and overfitting, with a small bar-loop example. Use when someone asks \"how do I backtest a trading strategy\", \"how to backtest in Python or JavaScript\", \"is my backtest realistic\", \"walk-forward testing\", \"look-ahead bias\", or wants to test a trading idea on historical data.","url":"https://asimcreative.github.io/trading-skills/skill/backtest-design/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"backtest design, trading, risk-management, position-sizing, backtesting, trading-journal","isPartOf":{"@type":"CreativeWork","name":"Trading Skills","url":"https://asimcreative.github.io/trading-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/trading-skills/skill/backtest-design/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trading Skills","item":"https://asimcreative.github.io/trading-skills/"},{"@type":"ListItem","position":2,"name":"How to Backtest a Trading Strategy Without Bias","item":"https://asimcreative.github.io/trading-skills/skill/backtest-design/"}]}]</script>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / Backtest Design</nav>
-<h1>Backtest Design</h1>
-<p>Designs a fair backtest before any results are seen: an exact rule set, clean and adjusted data, realistic fills and costs, an in-sample and out-of-sample split fixed in advance, and guards against look-ahead, survivorship and overfitting, with a small bar-loop example. Use when someone asks &quot;how do I backtest my strategy&quot;, &quot;is my backtest realistic&quot;, &quot;backtest in Python or JavaScript&quot;, &quot;walk-forward test&quot;, &quot;look-ahead bias&quot;, or wants to test a trading idea on past data.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Trading Skills</a> / How to Backtest a Trading Strategy Without Bias</nav>
+<h1>How to Backtest a Trading Strategy Without Bias</h1>
+<p>Designs a fair backtest before any results are seen: exact rules, clean adjusted data, next-bar fills, realistic costs, an out-of-sample split fixed in advance, and guards against look-ahead bias, survivorship bias and overfitting, with a small bar-loop example. Use when someone asks &quot;how do I backtest a trading strategy&quot;, &quot;how to backtest in Python or JavaScript&quot;, &quot;is my backtest realistic&quot;, &quot;walk-forward testing&quot;, &quot;look-ahead bias&quot;, or wants to test a trading idea on historical data.</p>
 <div class="actions"><a class="btn" href="https://github.com/asimcreative/trading-skills/blob/main/skills/backtest-design/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
 </div></header>
 <main class="wrap">
@@ -60,29 +60,31 @@ export function backtest(bars, signal, stopDistance, { targetR = 2, costR = 0.05
     const bar = bars[i];
     if (!pos &amp;&amp; signal(bars, i - 1)) {
       const entry = bar.open;
-      const stop = entry - stopDistance(bars, i - 1);
+      const dist = stopDistance(bars, i - 1);
+      if (!(dist &gt; 0)) continue; // no valid stop, no trade
+      const stop = entry - dist;
       pos = { entry, stop, target: entry + targetR * (entry - stop), opened: bar.time };
     }
     if (!pos) continue;
     const risk = pos.entry - pos.stop;
     let exit = null;
     if (bar.low &lt;= pos.stop) exit = Math.min(pos.stop, bar.open); // stop first if both touched
-    else if (bar.high &gt;= pos.target) exit = pos.target;
+    else if (bar.high &gt;= pos.target) exit = pos.target; // a gap above target would fill at the open; target is the cautious choice
     if (exit !== null) {
       trades.push({ opened: pos.opened, closed: bar.time, r: (exit - pos.entry) / risk - costR });
       pos = null;
     }
   }
-  return trades;
+  return { trades, open: pos }; // a position still open at the last bar is reported, not counted as a trade
 }</code></pre>
-<p>The resulting list of R values goes straight into the trade-statistics-calculator skill.</p>
+<p><code>costR</code> is a flat cost per trade in R; replace it with real costs from trading-costs-check. The resulting <code>trades</code> list of R values goes straight into the trade-statistics-calculator skill.</p>
 <h2 id="before-running">Before running</h2>
 <p>Confirm with the user that the rules, data, costs, split and failure criteria are written down. If they are writing code, review it for look-ahead line by line before the first run. If the user asks the agent to download data, check that the source permits it and that the user has the right to use it. The agent does not connect a backtest to a live account or place orders from it.</p>
 </article>
 <aside>
 <div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/trading-skills --skill backtest-design</code></pre><p>Or copy the <code>skills/backtest-design</code> folder into your agent's skills folder.</p></div>
 <div class="box"><h2>On this page</h2><ul><li><a href="#write-the-hypothesis-and-rules-first">Write the hypothesis and rules first</a></li><li><a href="#data-checklist">Data checklist</a></li><li><a href="#fills-and-costs">Fills and costs</a></li><li><a href="#split-the-data-before-looking">Split the data before looking</a></li><li><a href="#bias-checklist">Bias checklist</a></li><li><a href="#a-minimal-bar-loop">A minimal bar loop</a></li><li><a href="#before-running">Before running</a></li></ul></div>
-<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-results-review/">Backtest Results Review</a></li><li><a href="../candlestick-chart-reading/">Candlestick Chart Reading</a></li><li><a href="../drawdown-recovery-plan/">Drawdown Recovery Plan</a></li><li><a href="../indicator-reading/">Indicator Reading</a></li><li><a href="../manual-backtest-replay/">Manual Backtest with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice</a></li><li><a href="../position-size-calculator/">Position Size Calculator</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist</a></li><li><a href="../risk-limits-setup/">Risk Limits Setup</a></li><li><a href="../stop-loss-placement/">Stop Loss Placement</a></li><li><a href="../support-resistance-mapping/">Support and Resistance Mapping</a></li><li><a href="../trade-journal-review/">Trade Journal Review</a></li><li><a href="../trade-journal-setup/">Trade Journal Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator</a></li><li><a href="../trading-costs-check/">Trading Costs Check</a></li><li><a href="../trading-plan-writer/">Trading Plan Writer</a></li><li><a href="../trend-structure-analysis/">Trend Structure Analysis</a></li></ul></div>
+<div class="box"><h2>More Trading Skills</h2><ul><li><a href="../backtest-results-review/">Backtest Results Review: Overfitting, Sample Size and Drawdown</a></li><li><a href="../candlestick-chart-reading/">How to Read Candlestick Charts</a></li><li><a href="../drawdown-recovery-plan/">Trading Drawdown Recovery Plan and Revenge Trading Control</a></li><li><a href="../indicator-reading/">Trading Indicators Explained: RSI, MACD, Moving Averages and ATR</a></li><li><a href="../manual-backtest-replay/">Manual Backtesting with Bar Replay</a></li><li><a href="../paper-trading-practice/">Paper Trading Practice Plan Before Going Live</a></li><li><a href="../position-size-calculator/">Position Size Calculator for Stocks, Forex, Futures and Crypto</a></li><li><a href="../pre-trade-checklist/">Pre-Trade Checklist Before Every Trade</a></li><li><a href="../risk-limits-setup/">Trading Risk Management: Risk per Trade and Daily Loss Limits</a></li><li><a href="../stop-loss-placement/">Where to Place a Stop Loss</a></li><li><a href="../support-resistance-mapping/">How to Draw Support and Resistance Zones</a></li><li><a href="../trade-journal-review/">Weekly Trading Journal Review</a></li><li><a href="../trade-journal-setup/">Trading Journal Template and Setup</a></li><li><a href="../trade-statistics-calculator/">Trade Statistics Calculator: Win Rate, Expectancy and Profit Factor</a></li><li><a href="../trading-costs-check/">Trading Costs Check: Fees, Spread, Slippage and Swap in R</a></li><li><a href="../trading-plan-writer/">How to Write a Trading Plan</a></li><li><a href="../trend-structure-analysis/">How to Identify a Trend with Market Structure</a></li></ul></div>
 </aside>
 </div>
 </main>

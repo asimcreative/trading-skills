@@ -1,10 +1,10 @@
 ---
 name: trading-plan-writer
-description: Helps a learner write a short, testable trading plan that covers markets, timeframes, exact setups, entry and exit rules, risk per trade, loss limits, a daily routine and a review schedule. Use when someone says "help me make a trading plan", "I have no rules", "what should a trading plan include", is opening a demo account, or keeps switching strategy every week.
+description: "Helps a learner write a short, testable trading plan: markets, timeframes, exact setups, entry and exit rules, risk per trade, loss limits, a daily routine and a review schedule, with a fill-in template. Use when someone says \"help me make a trading plan\", \"trading plan template\", \"what should a trading plan include\", \"I have no trading rules\", \"I keep switching strategies\", or is about to open a demo account."
 license: MIT
 ---
 
-# Trading Plan Writer
+# How to Write a Trading Plan
 
 A trading plan is a written set of rules that decides what the trader does before the market gives them a reason to feel anything. This skill turns a person's loose ideas into a plan of one or two pages where every rule can be checked as followed or broken. It is for learning and practice. The agent does not suggest what to buy or sell, and it does not say a plan will make money.
 

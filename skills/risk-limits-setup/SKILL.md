@@ -1,10 +1,10 @@
 ---
 name: risk-limits-setup
-description: Sets a trader's written loss limits (risk per trade, total open risk, daily, weekly and peak-to-trough drawdown limits) and the exact action each one forces, using drawdown and losing-streak arithmetic. Use when someone asks "how much should I risk per trade", "what is a good daily loss limit", "max drawdown rule", "I blew my account", "how do prop firm style limits work", or wants rules that stop a bad day from becoming a bad month.
+description: "Sets a trader's written risk management rules: risk per trade, total open risk, daily and weekly loss limits and a max drawdown limit, each with the action it forces, using losing-streak and recovery arithmetic. Use when someone asks \"how much should I risk per trade\", \"what is a good daily loss limit\", \"max drawdown rule\", \"1% risk rule\", \"how prop firm drawdown limits work\", \"I blew my account\", or wants rules that stop a bad day from becoming a bad month."
 license: MIT
 ---
 
-# Risk Limits Setup
+# Trading Risk Management: Risk per Trade and Daily Loss Limits
 
 Limits exist for the days when judgement is worst. This skill helps a trader choose loss limits in advance, connect each limit to a forced action, and see with plain arithmetic what those limits mean over a losing streak. The agent explains the trade-offs and shows the math; the user picks the numbers.
 
