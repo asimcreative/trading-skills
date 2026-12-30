@@ -1,10 +1,10 @@
 ---
 name: backtest-results-review
-description: "Reviews backtest or forward-test results the way a sceptic would: sample size and margin of error, expectancy after costs, dependence on a few big trades, parameter sensitivity, results by market condition, out-of-sample decay, reshuffled drawdowns and the number of variants tried. Use when someone says \"my backtest looks great\", \"is this strategy good\", \"how many trades do I need\", \"profit factor\", \"max drawdown\", \"Monte Carlo\", \"overfitting\", or shares a backtest report and asks if they can trust it."
+description: "Reviews backtest or forward-test results like a sceptic: sample size and margin of error, expectancy after costs, dependence on a few big winners, parameter sensitivity, out-of-sample decay, Monte Carlo reshuffled drawdowns and the number of variants tried, then gives a plain verdict. Use when someone says \"my backtest looks too good\", \"is my strategy overfitted\", \"how many trades do I need\", \"is this profit factor good\", \"Monte Carlo drawdown\", or shares a backtest report and asks if they can trust it."
 license: MIT
 ---
 
-# Backtest Results Review
+# Backtest Results Review: Overfitting, Sample Size and Drawdown
 
 A good-looking backtest is easy to make and easy to believe. This skill reviews results for the ways they mislead, then gives a plain verdict on how much the evidence supports the rules. It does not say whether to trade the strategy with real money; it says how strong the evidence is and what is still unknown.
 

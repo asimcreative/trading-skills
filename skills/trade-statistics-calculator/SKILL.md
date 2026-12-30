@@ -1,10 +1,10 @@
 ---
 name: trade-statistics-calculator
-description: Computes trading statistics from a journal or backtest trade list (R multiples, win rate, average win and loss, expectancy with a margin of error, profit factor, drawdown in R, losing streaks), overall and per setup, with a small read-only script and the formulas to do it by hand. Use when someone asks "what is my expectancy", "calculate my win rate and R", "profit factor from my trades", "analyse my trade journal CSV", or "is my edge real or luck".
+description: "Calculates trading statistics from a journal or backtest trade list: R multiples, win rate, average win and loss, expectancy with a margin of error, profit factor, max drawdown in R and losing streaks, overall and per setup, with a small read-only script and the formulas. Use when someone asks \"what is my expectancy\", \"calculate my win rate\", \"profit factor from my trades\", \"how to calculate R multiple\", \"analyse my trade journal CSV\", or \"is my trading edge real or luck\"."
 license: MIT
 ---
 
-# Trade Statistics Calculator
+# Trade Statistics Calculator: Win Rate, Expectancy and Profit Factor
 
 This skill turns a list of closed trades into the handful of numbers that describe them, with an honest margin of error. It works on the CSV from trade-journal-setup, on a backtest trade list, or on numbers typed into the chat. The included script [stats.mjs](stats.mjs) only reads the file; it never edits it.
 
@@ -28,12 +28,14 @@ Needs Node.js. Ask the user for the file, or for permission to read the path the
 node stats.mjs journal.csv
 node stats.mjs journal.csv --by setup
 node stats.mjs journal.csv --by mistake_tag --account live
+node stats.mjs replay-log.csv --skipped
 ```
 
 - It uses the `r_multiple` column if filled, otherwise computes R from the price columns.
-- Rows with `exit_reason` set to `skipped` are left out, as are open trades with no exit. It reports how many rows it could not use.
+- Rows with `exit_reason` set to `skipped`, or with a `taken` column set to `no` (as in a replay log), are signals that were not traded and are left out. Open trades with no exit are left out too. It reports how many rows it could not use.
+- `--skipped` does the reverse: it counts only the signals that were not traded, so the user can see what the skip decisions cost or saved. This needs a result filled in for each skipped signal.
 - `--by` groups by any column, such as setup, followed_plan, mistake_tag or instrument.
-- `--account` keeps one account only, so demo and live are never mixed.
+- `--account` keeps one account only, so demo and live are never mixed. If the file holds more than one account and `--account` is not given, the script prints a warning; rerun with it before reading the numbers.
 
 If Node.js is not available, do the same arithmetic in a spreadsheet with the formulas below.
 
@@ -49,7 +51,7 @@ If Node.js is not available, do the same arithmetic in a spreadsheet with the fo
 | Max drawdown | largest fall in cumulative R from a peak | One path only; reshuffling (backtest-results-review) gives a range |
 | Longest losing run | most losses in a row | Compare with what the user's risk limits allow |
 
-Expectancy can also be written as `win_rate x avg_win + (1 - win_rate) x avg_loss`, with avg_loss negative. This shows the trade-off: a lower win rate needs larger wins.
+Breakeven trades (R exactly 0) count in the trade total but as neither win nor loss, so win rate and loss rate need not add to 100%. Expectancy can also be written as `win_rate x avg_win + (1 - win_rate) x avg_loss`, with avg_loss negative. This shows the trade-off: a lower win rate needs larger wins. The two forms agree only when there are no breakeven trades; with breakevens, use the mean of all R values.
 
 Worked example with hypothetical numbers: 50 trades, 20 wins averaging +1.8R, 30 losses averaging -1.0R. Expectancy = 0.4 x 1.8 + 0.6 x (-1.0) = 0.72 - 0.60 = 0.12R per trade. If the standard deviation of R is 1.4, SE = 1.4 / sqrt(50) = 0.20, and the rough range is -0.28R to +0.52R. Fifty trades cannot tell this apart from zero.
 

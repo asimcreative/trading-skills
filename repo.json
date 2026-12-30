@@ -1,28 +1,28 @@
 {
   "name": "trading-skills",
   "title": "Trading Skills",
-  "headline": "learning traders who want a written plan, a risk limit, a fair backtest and a journal they can count",
-  "description": "Agent skills for trading practice: charts, backtests, risk, journals",
-  "intro": "Trading Skills is a free, open-source collection of 18 agent skills for people learning to trade: reading charts, sizing positions, setting loss limits, backtesting fairly and keeping a journal that can be measured. Each skill is a SKILL.md file that teaches an agent the order of work, the traps and the checks for one trading task. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "headline": "trading: position sizing, risk management, stop losses, backtesting and a trading journal",
+  "description": "Trading agent skills: position sizing, risk, backtests, trade journal",
+  "intro": "Trading Skills is a free, open-source collection of 18 agent skills for learning to trade with a plan: a position size calculator, risk management and daily loss limits, stop loss placement, backtesting without look-ahead bias, paper trading and a trading journal you can measure in R. Each skill is a SKILL.md file that teaches an agent the order of work, the traps and the checks for one trading task, for stocks, forex, futures or crypto. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
   "audience": "For beginners and self-taught traders who practise on demo or small accounts, and for anyone who wants an agent to check their numbers instead of cheering them on. You get skills that turn a loose idea into testable rules, size every trade from the stop, put hard limits on bad days, test setups without hindsight, and review a journal by decision quality rather than by luck. The skills never give buy or sell calls and never place orders; they help you follow and test your own plan.",
   "notice": "These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.",
   "accent": "#123a5a",
   "category": "productivity",
-  "topics": ["agent-skills", "ai-agents", "claude-code", "codex", "skills", "trading", "trading-journal", "backtesting", "position-sizing", "risk-management", "technical-analysis", "trading-education", "trading-plan", "paper-trading", "candlestick-charts", "support-and-resistance", "day-trading", "swing-trading"],
+  "topics": ["agent-skills", "ai-agents", "claude-code", "codex", "skills", "trading", "risk-management", "position-sizing", "backtesting", "trading-journal", "trading-plan", "stop-loss", "technical-analysis", "trading-strategy", "paper-trading", "day-trading", "swing-trading", "forex", "candlestick", "support-and-resistance"],
   "tryFirst": [
-    { "problem": "I have an entry and a stop. How many shares or lots should I trade?", "skill": "position-size-calculator" },
-    { "problem": "I don't have written rules and I keep changing strategy.", "skill": "trading-plan-writer" },
-    { "problem": "My backtest looks great. Can I trust it?", "skill": "backtest-results-review" },
-    { "problem": "I lost a lot this week and want to win it back.", "skill": "drawdown-recovery-plan" },
-    { "problem": "I keep a journal but don't know what it tells me.", "skill": "trade-journal-review" },
-    { "problem": "Where should my stop loss go, and why does it keep getting hit?", "skill": "stop-loss-placement" }
+    { "problem": "I have an entry and a stop. How many shares or lots should I buy?", "skill": "position-size-calculator" },
+    { "problem": "I don't have written trading rules and I keep switching strategy.", "skill": "trading-plan-writer" },
+    { "problem": "My backtest looks amazing. Is it real or overfitted?", "skill": "backtest-results-review" },
+    { "problem": "I lost a lot this week and want to win it back fast.", "skill": "drawdown-recovery-plan" },
+    { "problem": "I keep a trading journal but don't know what it is telling me.", "skill": "trade-journal-review" },
+    { "problem": "My stop loss keeps getting hit right before price turns.", "skill": "stop-loss-placement" }
   ],
   "faq": [
-    { "q": "How much should I risk per trade?", "a": "There is no single right number. Many educators describe risking a small fixed fraction of the account per trade so that a long losing streak stays survivable; the risk-limits-setup skill shows what a streak of losses costs at different risk levels so you can choose your own." },
-    { "q": "How do I calculate position size?", "a": "Decide the money you accept losing if the stop is hit, then divide it by the loss per unit between entry and stop, including the contract or lot multiplier and costs. Round down to the size your broker allows, and recheck that the loss at the stop stays within your limit." },
-    { "q": "How many trades do I need to know if a strategy works?", "a": "It depends on how spread out the results are. The margin of error on average R per trade shrinks with the square root of the number of trades, so small samples of 20 or 30 trades usually cannot tell a small edge from luck; the trade-statistics-calculator skill shows the range for your own trades." },
-    { "q": "What is expectancy in trading?", "a": "Expectancy is the average result per trade measured in R, where R is the amount risked. It equals win rate times average win plus loss rate times average loss, and it has to stay positive after costs for a method to have made money in the sample tested." },
-    { "q": "Is paper trading worth it?", "a": "It is useful for learning order types, following rules and building a first sample of trades without losing money. It does not reproduce real fills or the stress of real losses, so live results are usually worse, and many people start live with much smaller risk than they plan to use later." },
-    { "q": "Can these skills tell me what to buy or sell?", "a": "No. They do not give trade calls, forecasts or promises of profit, and they never place orders. They help you write, test and follow your own rules, and they tell you to confirm anything involving real money with a licensed professional." }
+    { "q": "How much should I risk per trade?", "a": "There is no single right number; it depends on your account, your method and how much you can afford to lose. Many educators describe risking a small fixed fraction of the account per trade so that a long losing streak stays survivable, and the risk-limits-setup skill shows what a run of losses costs at each level so you can choose your own." },
+    { "q": "How do I calculate position size?", "a": "Decide the money you accept losing if the stop is hit, then divide it by the loss per unit between entry and stop, including the contract or lot multiplier and costs. Round down to the size your broker allows, and check that the loss at the stop stays within your limit." },
+    { "q": "Where should I put my stop loss?", "a": "Put it at the price that proves your trade idea wrong, such as beyond the swing low or the far edge of the level the trade depends on, plus a small buffer for normal noise and spread. Then size the trade from that distance; do not move the stop closer just to trade a bigger size." },
+    { "q": "What is expectancy in trading?", "a": "Expectancy is the average result per trade measured in R, where R is the amount risked. It equals win rate times average win plus loss rate times average loss (with the average loss as a negative number), and it has to stay positive after costs, over a large enough sample, before it says anything about a method." },
+    { "q": "How do I backtest a trading strategy without fooling myself?", "a": "Write exact rules before looking at results, use data that includes delisted instruments, fill signals at the next bar with realistic costs, and keep an out-of-sample period you look at only once. Record how many variants you tried, because testing many and keeping the best one makes luck look like an edge." },
+    { "q": "Is paper trading worth it?", "a": "It is useful for learning order types, following rules and building a first sample of trades without losing money. It does not reproduce real fills or the stress of real losses, so live results are usually worse, and many people start live with much smaller risk than they plan to use later." }
   ]
 }

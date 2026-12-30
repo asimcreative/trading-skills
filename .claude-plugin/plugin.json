@@ -1,7 +1,7 @@
 {
   "name": "trading-skills",
   "version": "1.0.0",
-  "description": "Learning traders who want a written plan, a risk limit, a fair backtest and a journal they can count. 18 skills.",
+  "description": "Trading: position sizing, risk management, stop losses, backtesting and a trading journal. 18 skills.",
   "author": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"
@@ -16,7 +16,7 @@
     "codex",
     "skills",
     "trading",
-    "trading-journal",
-    "backtesting"
+    "risk-management",
+    "position-sizing"
   ]
 }

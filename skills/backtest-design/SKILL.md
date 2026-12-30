@@ -1,10 +1,10 @@
 ---
 name: backtest-design
-description: "Designs a fair backtest before any results are seen: an exact rule set, clean and adjusted data, realistic fills and costs, an in-sample and out-of-sample split fixed in advance, and guards against look-ahead, survivorship and overfitting, with a small bar-loop example. Use when someone asks \"how do I backtest my strategy\", \"is my backtest realistic\", \"backtest in Python or JavaScript\", \"walk-forward test\", \"look-ahead bias\", or wants to test a trading idea on past data."
+description: "Designs a fair backtest before any results are seen: exact rules, clean adjusted data, next-bar fills, realistic costs, an out-of-sample split fixed in advance, and guards against look-ahead bias, survivorship bias and overfitting, with a small bar-loop example. Use when someone asks \"how do I backtest a trading strategy\", \"how to backtest in Python or JavaScript\", \"is my backtest realistic\", \"walk-forward testing\", \"look-ahead bias\", or wants to test a trading idea on historical data."
 license: MIT
 ---
 
-# Backtest Design
+# How to Backtest a Trading Strategy Without Bias
 
 A backtest asks: if these exact rules had been followed on past data, with realistic costs, what would have happened? Most backtests answer a different, easier question by accident, because they peek at the future, skip costs, or test hundreds of variants and keep the best. This skill sets up the test so that the answer means something. It covers design. Reading the results is the backtest-results-review skill, and testing by hand on a chart is manual-backtest-replay.
 
@@ -70,24 +70,26 @@ export function backtest(bars, signal, stopDistance, { targetR = 2, costR = 0.05
     const bar = bars[i];
     if (!pos && signal(bars, i - 1)) {
       const entry = bar.open;
-      const stop = entry - stopDistance(bars, i - 1);
+      const dist = stopDistance(bars, i - 1);
+      if (!(dist > 0)) continue; // no valid stop, no trade
+      const stop = entry - dist;
       pos = { entry, stop, target: entry + targetR * (entry - stop), opened: bar.time };
     }
     if (!pos) continue;
     const risk = pos.entry - pos.stop;
     let exit = null;
     if (bar.low <= pos.stop) exit = Math.min(pos.stop, bar.open); // stop first if both touched
-    else if (bar.high >= pos.target) exit = pos.target;
+    else if (bar.high >= pos.target) exit = pos.target; // a gap above target would fill at the open; target is the cautious choice
     if (exit !== null) {
       trades.push({ opened: pos.opened, closed: bar.time, r: (exit - pos.entry) / risk - costR });
       pos = null;
     }
   }
-  return trades;
+  return { trades, open: pos }; // a position still open at the last bar is reported, not counted as a trade
 }
 ```
 
-The resulting list of R values goes straight into the trade-statistics-calculator skill.
+`costR` is a flat cost per trade in R; replace it with real costs from trading-costs-check. The resulting `trades` list of R values goes straight into the trade-statistics-calculator skill.
 
 ## Before running
 

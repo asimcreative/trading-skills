@@ -1,10 +1,10 @@
 ---
 name: drawdown-recovery-plan
-description: "Guides a trader through a drawdown or a bad loss: stop trading first, measure the damage in R, tell normal variance from a broken method from broken discipline, cut size on a ladder, spot tilt and revenge trading, and set written conditions to return. Use when someone says \"I lost a lot today\", \"I'm in a drawdown\", \"how do I recover my trading account\", \"revenge trading\", \"I keep chasing losses\", \"tilt\", or \"should I double my size to win it back\"."
+description: "Guides a trader through a drawdown or a big loss: stop trading first, measure the damage in R, tell normal variance from a broken method or broken discipline, cut position size on a ladder, spot tilt and revenge trading, and write conditions to return. Use when someone says \"I lost a lot today\", \"how do I recover from a trading drawdown\", \"how to stop revenge trading\", \"I keep chasing losses\", \"trading tilt\", or \"should I double my size to win it back\"."
 license: MIT
 ---
 
-# Drawdown Recovery Plan
+# Trading Drawdown Recovery Plan and Revenge Trading Control
 
 After a large loss or a long losing stretch, the urge is to act fast and win it back. That urge is the main danger. This skill slows things down, finds out what kind of drawdown it is, and builds a written path back that the trader can follow when calm. The agent never helps "win it back" with bigger size or new bets.
 

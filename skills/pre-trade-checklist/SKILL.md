@@ -1,10 +1,10 @@
 ---
 name: pre-trade-checklist
-description: Builds a short yes-or-no checklist from the trader's own plan and walks a trade idea through it before any order goes in, covering setup match, stop, size, limits, events and state of mind. Use when someone says "should I take this trade", "check my trade idea", "I keep entering on impulse", "make me a pre-trade checklist", or wants a gate between seeing a chart and clicking buy.
+description: "Builds a short yes-or-no pre-trade checklist from the trader's own plan and walks a trade idea through it before any order goes in: setup match, stop, size, loss limits, news events and state of mind. Use when someone asks \"should I take this trade\", \"check my trade idea\", \"pre-trade checklist template\", \"I keep entering on impulse\", \"how to stop FOMO trades\", or wants a gate between seeing a chart and clicking buy."
 license: MIT
 ---
 
-# Pre-Trade Checklist
+# Pre-Trade Checklist Before Every Trade
 
 A pre-trade checklist is a gate. It does not find trades; it stops the ones that break the trader's own rules. The agent's role is to hold the trader to what they already wrote, not to give an opinion on direction. If the user asks "should I take this trade", the honest answer is "here is how it scores against your plan", never "yes" or "no" on the market.
 
@@ -70,7 +70,7 @@ When the user brings a trade idea, go item by item and answer from the evidence 
 Then report in this shape:
 
 ```text
-Checklist result: 9 of 11 yes.
+Checklist result: 10 of 12 yes.
 No: (1) open risk would be 3.5R against a 3R maximum, (2) earnings report is due before the planned exit.
 Per your plan, both items are blocking. The plan says skip or wait.
 ```

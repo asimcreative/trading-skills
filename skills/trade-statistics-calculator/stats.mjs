@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 // Trade statistics from a journal CSV. Read only: it never changes the file.
-// Usage: node stats.mjs journal.csv [--by setup] [--account demo]
+// Usage: node stats.mjs journal.csv [--by setup] [--account demo] [--skipped]
 // Uses the r_multiple column when present, otherwise computes R from
 // direction, entry, stop, exit, size, point_value and fees.
+// Rows with exit_reason=skipped or taken=no are signals that were not traded.
+// They are left out, unless --skipped is given: then only they are counted,
+// so the result of the skipped signals can be priced on its own.
 import { readFileSync } from 'node:fs';
 
 const args = process.argv.slice(2);
-let file, groupBy, account;
+let file, groupBy, account, onlySkipped = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--by') groupBy = args[++i];
   else if (args[i] === '--account') account = args[++i];
+  else if (args[i] === '--skipped') onlySkipped = true;
   else file ??= args[i];
 }
 if (!file) {
-  console.error('Usage: node stats.mjs journal.csv [--by setup] [--account demo]');
+  console.error('Usage: node stats.mjs journal.csv [--by setup] [--account demo] [--skipped]');
   process.exit(1);
 }
 
@@ -90,8 +94,8 @@ function print(label, s) {
   console.log(`  average win          ${f(s.avgWin)}R`);
   console.log(`  average loss         ${f(s.avgLoss)}R`);
   console.log(`  expectancy           ${f(s.expectancy)}R per trade`);
-  console.log(`  rough range (2 SE)   ${f(s.range[0])}R to ${f(s.range[1])}R`);
-  console.log(`  profit factor        ${f(s.profitFactor)}`);
+  console.log(`  rough range (2 SE)   ${s.trades > 1 ? `${f(s.range[0])}R to ${f(s.range[1])}R` : 'n/a (needs 2 or more trades)'}`);
+  console.log(`  profit factor        ${Number.isFinite(s.profitFactor) ? f(s.profitFactor) : 'n/a (no losing trades)'}`);
   console.log(`  total                ${f(s.totalR)}R`);
   console.log(`  max drawdown         ${f(s.maxDrawdownR)}R`);
   console.log(`  longest losing run   ${s.longestLosingStreak}`);
@@ -102,16 +106,24 @@ const [header, ...lines] = parseCsv(readFileSync(file, 'utf8'));
 const cols = header.map((h) => h.trim().toLowerCase());
 let skipped = 0;
 const trades = [];
+const accounts = new Set();
 for (const line of lines) {
   const t = Object.fromEntries(cols.map((c, i) => [c, line[i] ?? '']));
-  if ((t.exit_reason ?? '').trim().toLowerCase() === 'skipped') continue;
+  const notTaken = (t.exit_reason ?? '').trim().toLowerCase() === 'skipped'
+    || (t.taken ?? '').trim().toLowerCase() === 'no';
+  if (notTaken !== onlySkipped) continue;
   if (account && (t.account ?? '').trim() !== account) continue;
+  accounts.add((t.account ?? '').trim());
   const r = rOf(t);
   if (!Number.isFinite(r)) { skipped++; continue; }
   trades.push({ ...t, r });
 }
 
-print(`All trades${account ? ` (account: ${account})` : ''}`, summarise(trades.map((t) => t.r)));
+const label = onlySkipped ? 'Skipped signals (not traded)' : 'All trades';
+print(`${label}${account ? ` (account: ${account})` : ''}`, summarise(trades.map((t) => t.r)));
+if (!account && accounts.size > 1) {
+  console.log(`\nwarning: ${accounts.size} accounts are mixed (${[...accounts].map((a) => a || '(blank)').join(', ')}); use --account to keep one`);
+}
 if (groupBy) {
   const groups = new Map();
   for (const t of trades) {
@@ -119,6 +131,6 @@ if (groupBy) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(t.r);
   }
-  for (const [key, rs] of [...groups].sort()) print(`${groupBy} = ${key}`, summarise(rs));
+  for (const [key, rs] of [...groups].sort((a, b) => a[0].localeCompare(b[0]))) print(`${groupBy} = ${key}`, summarise(rs));
 }
 if (skipped) console.log(`\n${skipped} row(s) left out: missing prices, size or R`);

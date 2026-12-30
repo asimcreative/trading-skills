@@ -1,10 +1,10 @@
 ---
 name: manual-backtest-replay
-description: Runs a hand backtest on a chart in bar replay mode for a discretionary setup, with random start dates, hidden future bars, a log row for every signal including skipped ones, screenshots, session limits and a blind second pass to catch hindsight. Use when someone says "how do I backtest manually", "bar replay", "chart replay practice", "I can't code but want to test my strategy", "forward test on old charts", or wants to build a sample of trades for one setup.
+description: "Runs a manual backtest in bar replay mode for a discretionary setup: random start dates, hidden future bars, a log row for every signal including skipped ones, screenshots, short sessions and a blind second pass that catches hindsight. Use when someone asks \"how to backtest manually\", \"how to use bar replay\", \"chart replay practice\", \"backtest a strategy without coding\", or wants a sample of trades for one setup before risking money."
 license: MIT
 ---
 
-# Manual Backtest with Bar Replay
+# Manual Backtesting with Bar Replay
 
 Many setups use judgement that is hard to code. Testing them by hand, one bar at a time, gives a sample of decisions made without knowing what comes next, which is the closest a learner can get to live trading without risking money. The danger is that the eye cannot unsee the future. This skill sets up the session so the results reflect the rules, not hindsight.
 
@@ -23,15 +23,16 @@ Every signal gets a row, including the ones the user sees and decides not to tak
 
 ```text
 id, date, time, instrument, timeframe, setup, direction, signal_seen, taken, skip_reason,
-entry, stop, target, exit, exit_reason, r_result, bars_held, confidence_1_to_5,
+entry, stop, target, exit, exit_reason, r_multiple, bars_held, confidence_1_to_5,
 screenshot_entry, screenshot_exit, notes
 ```
 
 - `confidence_1_to_5` is filled before stepping forward. It allows a later check of whether confidence predicts outcome.
 - `skip_reason` must come from the plan's rules ("news filter", "trend label is range"), not "did not like it".
+- For a signal not taken, set `taken` to `no` and still fill `r_multiple` with what the plan's exit rules would have returned. The statistics script leaves these rows out of the main result and can price them on their own.
 - Save a screenshot at entry and at exit, named with the id.
 
-The columns line up with the trade-journal-setup template, so practice and live trades can be analysed the same way.
+The shared columns (id, instrument, timeframe, setup, direction, entry, stop, target, exit, exit_reason, r_multiple, screenshots, notes) use the same names as the trade-journal-setup template, so practice and live trades can be analysed the same way.
 
 ## Running a session
 
@@ -62,4 +63,4 @@ To test whether the user can spot the setup without hindsight:
 
 ## After the run
 
-Run the logged R results through trade-statistics-calculator. Then look at the skipped signals separately: compute what they would have returned. If the skipped trades did better than the taken ones, the skip rules are hurting. Share the summary with the user, point out the sample size, and remind them that a replay sample is evidence about how they apply the rules, not a forecast of live results. The agent can help keep the log and do the arithmetic; the user does all the chart decisions.
+Run the log through trade-statistics-calculator (`node stats.mjs replay-log.csv`), which leaves out rows with `taken` set to `no`. Then price the skipped signals on their own with `node stats.mjs replay-log.csv --skipped`. If the skipped trades did better than the taken ones, the skip rules are hurting. Share the summary with the user, point out the sample size, and remind them that a replay sample is evidence about how they apply the rules, not a forecast of live results. The agent can help keep the log and do the arithmetic; the user does all the chart decisions.

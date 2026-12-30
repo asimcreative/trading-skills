@@ -1,10 +1,10 @@
 ---
 name: indicator-reading
-description: Explains what common chart indicators actually compute (moving averages, RSI, MACD, stochastics, ATR, Bollinger Bands, volume, VWAP), groups them by the question they answer, spots redundant or repainting indicators, and turns indicator ideas into exact, testable rules. Use when someone asks "what does RSI mean", "best indicator settings", "is MACD crossover a signal", "too many indicators on my chart", "does this indicator repaint", or "RSI divergence".
+description: "Explains what common trading indicators compute (moving averages, RSI, MACD, stochastics, ATR, Bollinger Bands, volume, VWAP), groups them by the question they answer, spots redundant and repainting indicators, and turns indicator ideas into exact, testable rules. Use when someone asks \"what does RSI mean\", \"best RSI settings\", \"how to use MACD\", \"is a MACD crossover a signal\", \"too many indicators on my chart\", \"does this indicator repaint\", or \"RSI divergence\"."
 license: MIT
 ---
 
-# Indicator Reading
+# Trading Indicators Explained: RSI, MACD, Moving Averages and ATR
 
 Every indicator is a formula applied to past prices, and sometimes volume. None of them sees anything the chart does not already hold; they reshape it so one feature is easier to read. This skill explains what each common indicator computes, what question it answers, where it misleads, and how to turn an indicator idea into a rule the user can test. The agent teaches; it does not say an indicator reading means buy or sell.
 
@@ -25,10 +25,10 @@ Two indicators from the same family mostly repeat each other. RSI and stochastic
 
 - **Simple moving average (SMA), N periods.** Average of the last N closes. Every close has equal weight, so it reacts when an old price drops out as much as when a new one comes in.
 - **Exponential moving average (EMA).** Weights recent closes more. Turns sooner than an SMA of the same length, and gives more false turns.
-- **RSI.** Compares the size of recent up closes to recent down closes and scales the result from 0 to 100. The common default is 14 periods, with 70 and 30 as the usual reference lines. In a strong trend RSI can stay above 70 or below 30 for a long time, so "overbought" is a description, not an instruction.
+- **RSI.** Compares the average size of recent up closes to recent down closes (the original version smooths both averages with Wilder's method) and scales the result from 0 to 100. The common default is 14 periods, with 70 and 30 as the usual reference lines. In a strong trend RSI can stay above 70 or below 30 for a long time, so "overbought" is a description, not an instruction.
 - **Stochastic oscillator.** Where the close sits within the high-low range of the last N bars, from 0 to 100, plus a smoothed line. Defaults of 14 and 3 are common.
 - **MACD.** The difference between a fast and slow EMA (12 and 26 by convention), a signal line that is an EMA of that difference (9), and a histogram of the gap between them. It is a trend and momentum measure built from moving averages, so it lags like they do.
-- **ATR.** The average of true range, which is the largest of: high minus low, high minus prior close, prior close minus low. It measures size of movement, not direction. Useful for stops and for comparing quiet and busy periods.
+- **ATR.** The average of true range, which is the largest of: high minus low, high minus prior close, prior close minus low. It measures size of movement, not direction. The averaging method (Wilder smoothing, simple or exponential) differs between platforms, so values can differ slightly. Useful for stops and for comparing quiet and busy periods.
 - **Bollinger Bands.** A moving average (20 by convention) with bands a set number of standard deviations (2 by convention) above and below. The bands widen when prices spread out and narrow when they cluster. Price touching a band is not a reversal signal on its own.
 - **Volume.** Units traded per bar. For currency pairs and some CFDs, the platform may show tick volume (count of price changes) rather than traded volume, because there is no central exchange. Ask which one the user sees.
 - **VWAP.** Average price weighted by volume, usually reset at each session start. Often used as a reference for whether the session's buyers or sellers are ahead on average.

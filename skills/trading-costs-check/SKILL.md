@@ -1,10 +1,10 @@
 ---
 name: trading-costs-check
-description: Lists every cost a trade pays (commission, spread, slippage, overnight financing, short borrow, funding rates, currency conversion, platform and data fees) and converts them into R per trade so the trader sees how costs change a strategy's result. Use when someone asks "how much do fees cost me", "is the spread too high for scalping", "why is my backtest profitable but my account is not", "swap fees", "funding rate", or is comparing brokers by cost.
+description: "Lists every cost a trade pays (commission, spread, slippage, overnight swap, short borrow fee, crypto funding rates, currency conversion, platform fees) and converts them into R per trade, so the trader sees how fees change a strategy's result. Use when someone asks \"how much do trading fees cost me\", \"is the spread too high for scalping\", \"why is my backtest profitable but my account is not\", \"forex swap fees\", \"funding rate cost\", or is comparing brokers by cost."
 license: MIT
 ---
 
-# Trading Costs Check
+# Trading Costs Check: Fees, Spread, Slippage and Swap in R
 
 Costs are the one part of trading that is certain. Every trade pays them, win or lose. A method that looks fine before costs can lose money after them, especially on short timeframes with small stops. This skill finds every cost the user pays, from their own broker's documents, and expresses it as a fraction of the risk on one trade.
 

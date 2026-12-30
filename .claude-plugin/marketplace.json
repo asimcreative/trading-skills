@@ -1,6 +1,6 @@
 {
   "name": "trading-skills",
-  "description": "Learning traders who want a written plan, a risk limit, a fair backtest and a journal they can count. 18 skills.",
+  "description": "Trading: position sizing, risk management, stop losses, backtesting and a trading journal. 18 skills.",
   "owner": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"
@@ -9,7 +9,7 @@
     {
       "name": "trading-skills",
       "source": "./",
-      "description": "Learning traders who want a written plan, a risk limit, a fair backtest and a journal they can count. 18 skills.",
+      "description": "Trading: position sizing, risk management, stop losses, backtesting and a trading journal. 18 skills.",
       "category": "productivity"
     }
   ]

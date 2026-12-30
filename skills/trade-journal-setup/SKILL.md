@@ -1,10 +1,10 @@
 ---
 name: trade-journal-setup
-description: "Sets up a trade journal that can be analysed later: fixed columns in a spreadsheet or CSV, results in R, a closed list of setup and mistake tags, plan-compliance and emotion fields, screenshot naming, and when each field is filled. Use when someone says \"how do I keep a trading journal\", \"trade journal template\", \"what should I write in my trading journal\", \"journal spreadsheet columns\", or has months of trades and no usable record."
+description: "Sets up a trading journal that can be analysed later: a spreadsheet or CSV template with fixed columns, results in R, closed lists of setup and mistake tags, plan-compliance and emotion fields, screenshot naming and when to fill each field. Use when someone asks \"how to keep a trading journal\", \"trading journal template\", \"trading journal spreadsheet\", \"what to write in a trading journal\", \"trade log columns\", or has months of trades and no usable record."
 license: MIT
 ---
 
-# Trade Journal Setup
+# Trading Journal Template and Setup
 
 A trade journal is only useful if it can be counted. Free-text diaries feel productive but cannot answer "which setup makes money" or "what do my rule breaks cost". This skill sets up a journal with fixed columns and fixed tag lists, so the trade-journal-review and trade-statistics-calculator skills can work on it later. It starts with [journal-template.csv](journal-template.csv).
 
@@ -27,11 +27,11 @@ A trade journal is only useful if it can be counted. Free-text diaries feel prod
 | setup | entry | From the closed list only |
 | direction | entry | long or short |
 | entry, stop, target | entry | The planned values at entry; the stop is the original one, even if it moves later |
-| exit, exit_reason | exit | stop, target, trail, time, manual, error |
+| exit, exit_reason | exit | From the closed exit list below; `skipped` for a valid setup that was not taken |
 | size, point_value, fees | entry / exit | point_value is 1 for shares and coins; the contract value per point for futures and CFDs |
 | result_money | exit | Net of all costs |
 | r_multiple | exit | result_money divided by the planned money risk |
-| checklist_score | entry | From pre-trade-checklist, for example 10/11 |
+| checklist_score | entry | From pre-trade-checklist, for example 10/12 |
 | followed_plan | exit | yes or no, for the whole trade |
 | mistake_tag | exit | From the closed list; "none" if none |
 | emotion_before, emotion_after | entry / exit | 1 to 5 scale, defined below |
@@ -49,7 +49,7 @@ SETUPS (from the plan)
   pullback-trend, range-edge-fade, breakout-retest     (examples; use the plan's names)
 
 EXIT REASONS
-  stop, target, trail, time, manual-plan, manual-off-plan, error
+  stop, target, trail, time, manual-plan, manual-off-plan, error, skipped
 
 MISTAKES
   none, early-entry, chased-entry, no-setup, moved-stop-wider, oversized,
@@ -70,7 +70,7 @@ Hypothetical values that show the format:
 id=37, date_open=2026-03-04, time_open=10:15, date_close=2026-03-04, time_close=13:40,
 account=demo, instrument=XYZ, timeframe=15m, setup=pullback-trend, direction=long,
 entry=52.40, stop=51.60, target=54.00, exit=51.60, size=60, point_value=1, fees=2.00,
-result_money=-50.00, r_multiple=-1.04, exit_reason=stop, checklist_score=11/11,
+result_money=-50.00, r_multiple=-1.04, exit_reason=stop, checklist_score=12/12,
 followed_plan=yes, mistake_tag=none, emotion_before=1, emotion_after=2,
 screenshot_entry=037-entry.png, screenshot_exit=037-exit.png,
 notes=Clean setup, lost to a sector-wide drop. Would take again.
@@ -82,7 +82,7 @@ Note: planned risk = (52.40 - 51.60) x 60 = 48. Result -48 - 2 fees = -50. R = -
 
 - **At entry:** everything up to emotion_before, and the entry screenshot. Do this before the trade can move far, so the entry thinking is not rewritten by the outcome.
 - **At exit:** exit fields, result, followed_plan, mistake_tag, emotion_after, exit screenshot.
-- **Skipped trades:** add a row with `exit_reason=skipped` and the reason in notes. Valid setups that were skipped matter for review.
+- **Skipped trades:** add a row with `exit_reason=skipped` and the reason in notes. Valid setups that were skipped matter for review. The statistics script leaves these rows out of the main result.
 - **End of day:** check no row is half empty.
 
 ## Screenshots

@@ -1,10 +1,10 @@
 ---
 name: trade-journal-review
-description: Runs a weekly or monthly review of a trade journal that separates decision quality from outcome, prices each rule break in R, finds the one habit worth changing next, and writes a short review note, without rewriting the plan after every bad week. Use when someone says "review my trades", "what am I doing wrong", "weekly trading review", "I keep losing but my strategy is fine", "analyse my journal", or shares a journal export and wants feedback.
+description: "Runs a weekly or monthly trading journal review that separates decision quality from outcome, prices each rule break in R, finds the one habit worth changing next, and writes a short review note without rewriting the plan after every bad week. Use when someone says \"review my trades\", \"what am I doing wrong in trading\", \"weekly trading review\", \"analyse my trading journal\", \"I keep losing but my strategy is fine\", or shares a journal export and wants feedback."
 license: MIT
 ---
 
-# Trade Journal Review
+# Weekly Trading Journal Review
 
 A review turns a pile of trades into one or two decisions about what to practise next. The hard part is not the arithmetic. It is keeping the trader from judging good decisions by bad outcomes, and from tearing up the plan after a normal losing week. This skill runs the review in a fixed order and ends with a short written note.
 

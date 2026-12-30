@@ -1,10 +1,10 @@
 ---
 name: trend-structure-analysis
-description: Classifies a market as trending up, trending down or ranging with a written swing-point rule, tracks when that structure breaks, lines up two timeframes, and uses a moving average only as a filter. Use when someone asks "is this an uptrend", "how do I identify a trend", "higher highs and higher lows", "market structure break", "trend or range", "which timeframe decides the trend", or argues with themselves about whether the trend has changed.
+description: "Classifies a market as uptrend, downtrend or range with a written swing-point rule (higher highs and higher lows), tracks market structure breaks, lines up two timeframes, and uses a moving average only as a filter. Use when someone asks \"is this an uptrend\", \"how to identify a trend\", \"higher highs and higher lows\", \"market structure break\", \"trend or range\", \"which timeframe decides the trend\", or argues with themselves about whether the trend has changed."
 license: MIT
 ---
 
-# Trend Structure Analysis
+# How to Identify a Trend with Market Structure
 
 Trend is easy to see on an old chart and hard to name on the right edge of a live one. The fix is a written rule that labels swings the same way every time. This skill helps a learner define swings, classify the market from them, and notice when that label changes, so that "the trend" is something they measure rather than feel. The agent labels and explains. It does not forecast how long a trend lasts.
 

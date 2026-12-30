@@ -1,10 +1,10 @@
 ---
 name: candlestick-chart-reading
-description: "Teaches how to read candlestick and bar charts from the raw data up: open, high, low, close, wicks, bodies, gaps, timeframe choice and chart settings, then how to describe a chart in plain words instead of naming patterns. Use when someone asks \"how do I read candlestick charts\", \"what does a long wick mean\", \"is this a hammer\", \"which timeframe should I use\", \"Heikin Ashi\", or shares a chart and asks what it shows."
+description: "Teaches how to read candlestick charts from the raw data up: open, high, low, close, bodies, wicks, gaps, timeframe and chart settings, then how to describe price action in plain words before naming patterns, and how to test a pattern. Use when someone asks \"how to read candlestick charts\", \"what does a long wick mean\", \"is this a hammer candle\", \"which timeframe should I use\", \"Heikin Ashi vs normal candles\", or shares a chart and asks what it shows."
 license: MIT
 ---
 
-# Candlestick Chart Reading
+# How to Read Candlestick Charts
 
 A candle is a summary of four prices over a period of time: open, high, low and close. Everything a candlestick chart shows comes from those four numbers. This skill teaches a learner to read what the candles say about the fight between buyers and sellers, in context, before reaching for pattern names. The agent describes and teaches. It does not forecast the next move or advise a trade.
 

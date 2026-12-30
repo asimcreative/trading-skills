@@ -1,10 +1,10 @@
 ---
 name: position-size-calculator
-description: Works out how many shares, lots, contracts or coins to trade so that a loss at the stop equals a fixed part of the account, with fees, rounding, currency conversion, gap risk and margin checked. Use when someone asks "how many shares should I buy", "what lot size for 1% risk", "position size calculator", "how much to risk per trade", or gives an entry and stop and wants a size.
+description: "Calculates position size from the stop so that a loss at the stop equals a fixed share of the account, for shares, forex lots, futures contracts and crypto, with fees, rounding, currency conversion, gap risk and margin checked. Use when someone asks \"how many shares should I buy\", \"what lot size for 1% risk\", \"position size calculator\", \"forex lot size calculator\", \"how big should my position be\", or gives an entry and stop and wants a size."
 license: MIT
 ---
 
-# Position Size Calculator
+# Position Size Calculator for Stocks, Forex, Futures and Crypto
 
 Position size is the one number in trading the trader fully controls. This skill sizes a trade from the stop, not from a feeling about how good the trade looks. The method is fixed-fractional sizing: decide the money you accept losing if the stop is hit, then divide by the loss per unit. The agent calculates and explains. It never sends the order.
 
