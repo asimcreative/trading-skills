@@ -1,6 +1,5 @@
 {
   "name": "trading-skills",
-  "version": "1.0.0",
   "description": "Trading: position sizing, risk management, stop losses, backtesting and a trading journal. 18 skills.",
   "author": {
     "name": "Muhammad Asim Saleem",
