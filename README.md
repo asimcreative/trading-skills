@@ -6,6 +6,8 @@
 
 **[Browse and search the skills on the website](https://asimcreative.github.io/trading-skills/)**
 
+If these skills save you time, a ⭐ star on GitHub helps other people find them.
+
 > **Note:** These skills are for education and practice. They are not financial advice, they do not recommend any trade, and no method removes the risk of losing money. Rules on trading, margin and tax differ by country; check official sources and talk to a licensed professional before risking real money.
 
 ## Install
